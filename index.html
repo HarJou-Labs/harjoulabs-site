@@ -1,82 +1,79 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HarJou Labs — Crafted Play, Small Gems</title>
-    <meta name="description" content="HarJou Labs LLC builds tactile indie games and hardened developer/security tooling. Home of Astrocurve and open-source signing utilities.">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Favicons -->
+    <meta name="description" content="HarJou Labs is an independent game studio and developer tooling lab crafting playful worlds and resilient software gems. Currently building Astrocurve." />
+
+    <!-- Favicons (Cloudflare Pages root-relative paths; works on both / and /privacy/) -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 
-    <!-- Google Fonts: Inter (UI), Silkscreen (Pixel/HD-2D accents), JetBrains Mono (Code/Terminal) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
 
+    <!-- Tailwind CSS CDN (Zero-build-step standalone setup) -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'system-ui', 'sans-serif'],
-                        pixel: ['Silkscreen', 'monospace'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        slatebg: '#090d16',
-                        panel: '#111827',
-                        emeraldCore: '#10b981',
-                        cyanSpark: '#06b6d4',
-                        amberGem: '#f59e0b',
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                        pixel: ['Silkscreen', 'ui-monospace', 'monospace'],
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
-        /* HD-2D Depth, Lighting & Subtle Pixel Grid Aesthetics */
+        :root {
+            color-scheme: dark;
+        }
+
         body {
-            background-color: #090d16;
+            background-color: #0b111b;
             color: #e2e8f0;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 55%),
-                radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.06) 0%, transparent 45%),
-                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+            font-family: 'Inter', system-ui, sans-serif;
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(37, 223, 128, 0.08), transparent 36%),
+                radial-gradient(circle at 82% 18%, rgba(40, 220, 250, 0.08), transparent 38%),
+                linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
         }
 
-        /* HD-2D Card Tilt/Elevation & Rim Light */
-        .hd2d-card {
-            background: linear-gradient(145deg, rgba(17, 24, 39, 0.88) 0%, rgba(9, 13, 22, 0.94) 100%);
-            border: 1px solid rgba(148, 163, 184, 0.14);
-            box-shadow: 
-                0 12px 32px -8px rgba(0, 0, 0, 0.7),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        /* Tactile layered cards with subtle top rim-light */
+        .studio-card {
+            background: linear-gradient(180deg, rgba(22, 31, 46, 0.88) 0%, rgba(13, 19, 30, 0.94) 100%);
+            border: 1px solid rgba(51, 65, 85, 0.65);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.06),
+                0 20px 45px -20px rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(10px);
         }
 
-        .hd2d-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(6, 182, 212, 0.35);
-            box-shadow: 
-                0 18px 40px -10px rgba(0, 0, 0, 0.85),
-                0 0 24px -4px rgba(6, 182, 212, 0.15),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+        .astro-stage {
+            background: radial-gradient(circle at 50% 50%, #101d32 0%, #070c16 75%, #04070e 100%);
+            box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.75);
         }
 
-        /* Crisp Layered HarJou Flask Logo & Animations (Boot Splash -> 12-FPS Idle Loop) */
+        /* =====================================================================
+           HarJou Labs Crisp Layered Flask SVG & Animations
+           (Boot Splash 3.2s -> Continuous 12-FPS Idle Loop)
+           ===================================================================== */
         #harjou-logo {
             overflow: visible;
         }
+
         #harjou-logo .crystal-piece,
         #harjou-logo #sparks-neck rect,
         #harjou-logo #sparks-rising > g,
@@ -85,22 +82,25 @@
             transform-origin: center;
         }
 
-        /* Mode 1: Boot Splash (3.2s One-Shot Draw -> Snap -> Glint -> Ignite) */
         @keyframes boot-flask-draw {
             0% { stroke-dashoffset: 102; opacity: 0.25; }
             12% { opacity: 1; }
             100% { stroke-dashoffset: 0; opacity: 1; }
         }
+
         @keyframes boot-crystal-snap {
             0% { opacity: 0; transform: translateY(20px) scale(0.84); filter: brightness(1.6); }
             65% { opacity: 1; transform: translateY(-2px) scale(1.03); filter: brightness(1.22); }
             100% { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); }
         }
+
         @keyframes boot-glint-sweep {
             0% { transform: translateX(180px) skewX(-25deg); opacity: 0; }
-            12%, 88% { opacity: 1; }
+            12% { opacity: 1; }
+            88% { opacity: 1; }
             100% { transform: translateX(780px) skewX(-25deg); opacity: 0; }
         }
+
         @keyframes boot-spark-ignite {
             0% { opacity: 0; transform: translateY(28px) scale(0.5); filter: brightness(1.6); }
             45% { opacity: 1; transform: translateY(-4px) scale(1.12); filter: brightness(1.25); }
@@ -129,17 +129,19 @@
         #harjou-logo.anim-boot #spark-dot-amber { opacity: 0; animation: boot-spark-ignite 0.45s steps(5, end) 2.66s forwards; }
         #harjou-logo.anim-boot #spark-dot-cyan { opacity: 0; animation: boot-spark-ignite 0.45s steps(5, end) 2.74s forwards; }
 
-        /* Mode 2: Idle Loop (Crystal Luminosity Wave + Periodic Glint + 12-FPS Stepped Sparks) */
         @keyframes idle-crystal-wave {
             0%, 100% { filter: brightness(0.96); }
             35% { filter: brightness(1.24) saturate(1.1); }
             65% { filter: brightness(1.0); }
         }
+
         @keyframes idle-glint-periodic {
             0%, 72% { transform: translateX(180px) skewX(-25deg); opacity: 0; }
-            76%, 94% { opacity: 0.85; }
+            76% { opacity: 0.85; }
+            94% { opacity: 0.85; }
             100% { transform: translateX(780px) skewX(-25deg); opacity: 0; }
         }
+
         @keyframes idle-spark-rise-12fps {
             0% { transform: translateY(14px); opacity: 0; }
             15% { transform: translateY(10px); opacity: 1; }
@@ -147,6 +149,7 @@
             92% { transform: translateY(-20px); opacity: 0.35; }
             100% { transform: translateY(-24px); opacity: 0; }
         }
+
         @keyframes idle-neck-spark-12fps {
             0% { transform: translateY(6px); opacity: 0.3; }
             35% { transform: translateY(-2px); opacity: 1; }
@@ -171,319 +174,285 @@
         #harjou-logo.anim-idle #spark-dot-amber { animation: idle-spark-rise-12fps 1.5s steps(18, end) -0.40s infinite; }
         #harjou-logo.anim-idle #spark-dot-cyan { animation: idle-spark-rise-12fps 1.5s steps(18, end) -0.95s infinite; }
 
-        /* Astrocurve Viewport Backing */
-        .astro-stage {
-            background:
-                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.12) 0%, rgba(9, 13, 22, 0.96) 72%),
-                #060911;
+        @media (prefers-reduced-motion: reduce) {
+            #harjou-logo * { animation: none !important; }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
 
-    <!-- Sticky Studio Header -->
-    <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-            <!-- Brand Lockup -->
-            <a id="brandLockup" href="#top" class="flex items-center gap-3 group focus:outline-none">
-                <!-- Crisp Layered HarJou Labs Flask Logo (Exact Vector Geometry) -->
-                <svg id="harjou-logo" class="w-12 h-12 shrink-0 harjou-svg anim-boot" xmlns="http://www.w3.org/2000/svg" viewBox="64 42 384 384" role="img" aria-label="HarJou Labs Flask Logo">
-                    <defs>
-                        <linearGradient id="grad-neck-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#28DCFA" />
-                            <stop offset="100%" stop-color="#12B8DB" />
-                        </linearGradient>
-                        <linearGradient id="grad-neck-bright" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#52F79B" />
-                            <stop offset="100%" stop-color="#25DF80" />
-                        </linearGradient>
-                        <linearGradient id="grad-neck-left" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#14C26E" />
-                            <stop offset="100%" stop-color="#0C9662" />
-                        </linearGradient>
-                        <linearGradient id="grad-neck-right" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#1FD479" />
-                            <stop offset="100%" stop-color="#12B368" />
-                        </linearGradient>
-                        <linearGradient id="grad-neck-bottom" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#0E9663" />
-                            <stop offset="100%" stop-color="#087A56" />
-                        </linearGradient>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
 
-                        <linearGradient id="grad-wing-l-bright" x1="100%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#55F89D" />
-                            <stop offset="100%" stop-color="#2AE284" />
-                        </linearGradient>
-                        <linearGradient id="grad-wing-l-mid" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#16C571" />
-                            <stop offset="100%" stop-color="#0EA065" />
-                        </linearGradient>
+    <!-- =====================================================================
+         STICKY HEADER & ANIMATED FLASK MARK
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Logo Lockup (click to replay Boot Splash) -->
+            <button id="logoReplayBtn" type="button" title="Replay HarJou Labs boot animation"
+                    class="group flex items-center gap-3 text-left focus:outline-none cursor-pointer">
+                <div class="w-11 h-11 rounded-xl bg-slate-900/90 border border-slate-700/80 group-hover:border-emerald-400/50 p-1 flex items-center justify-center shadow-lg transition-colors">
+                    <svg id="harjou-logo" class="w-full h-full anim-boot" xmlns="http://www.w3.org/2000/svg" viewBox="64 42 384 384" role="img" aria-label="HarJou Labs Flask Logo">
+                        <defs>
+                            <linearGradient id="grad-neck-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#28DCFA" />
+                                <stop offset="100%" stop-color="#12B8DB" />
+                            </linearGradient>
+                            <linearGradient id="grad-neck-bright" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#52F79B" />
+                                <stop offset="100%" stop-color="#25DF80" />
+                            </linearGradient>
+                            <linearGradient id="grad-neck-left" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#14C26E" />
+                                <stop offset="100%" stop-color="#0C9662" />
+                            </linearGradient>
+                            <linearGradient id="grad-neck-right" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#1FD479" />
+                                <stop offset="100%" stop-color="#12B368" />
+                            </linearGradient>
+                            <linearGradient id="grad-neck-bottom" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#0E9663" />
+                                <stop offset="100%" stop-color="#087A56" />
+                            </linearGradient>
+                            <linearGradient id="grad-wing-l-bright" x1="100%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#55F89D" />
+                                <stop offset="100%" stop-color="#2AE284" />
+                            </linearGradient>
+                            <linearGradient id="grad-wing-l-mid" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#16C571" />
+                                <stop offset="100%" stop-color="#0EA065" />
+                            </linearGradient>
+                            <linearGradient id="grad-h-left" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#29E384" />
+                                <stop offset="100%" stop-color="#13BC6B" />
+                            </linearGradient>
+                            <linearGradient id="grad-h-right" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#16C470" />
+                                <stop offset="100%" stop-color="#0E9E63" />
+                            </linearGradient>
+                            <linearGradient id="grad-h-bar-top" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#52F79B" />
+                                <stop offset="100%" stop-color="#2CE284" />
+                            </linearGradient>
+                            <linearGradient id="grad-h-bar-bot" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#14BA6D" />
+                                <stop offset="100%" stop-color="#0C925E" />
+                            </linearGradient>
+                            <linearGradient id="grad-j-top" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#82FAFF" />
+                                <stop offset="100%" stop-color="#34E1FA" />
+                            </linearGradient>
+                            <linearGradient id="grad-j-inner" x1="85%" y1="5%" x2="15%" y2="95%">
+                                <stop offset="0%" stop-color="#2BE0FA" />
+                                <stop offset="48%" stop-color="#18C984" />
+                                <stop offset="100%" stop-color="#24DE7E" />
+                            </linearGradient>
+                            <linearGradient id="grad-j-outer" x1="85%" y1="10%" x2="15%" y2="95%">
+                                <stop offset="0%" stop-color="#12B0C9" />
+                                <stop offset="50%" stop-color="#0E9F72" />
+                                <stop offset="100%" stop-color="#0A875E" />
+                            </linearGradient>
+                            <linearGradient id="grad-wing-r-bright" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#7CF9FF" />
+                                <stop offset="100%" stop-color="#2ADDF9" />
+                            </linearGradient>
+                            <linearGradient id="grad-wing-r-mid" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#18C2E4" />
+                                <stop offset="100%" stop-color="#0E9AB9" />
+                            </linearGradient>
+                            <linearGradient id="grad-glint" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+                                <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.45" />
+                                <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.45" />
+                                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                            </linearGradient>
+                            <clipPath id="crystals-clip">
+                                <polygon points="236,211 256,228 276,211 276,313 236,313" />
+                                <polygon points="196,308.1 153.5,379 165.1,398 196,398" />
+                                <path d="M 205 293.1 L 227 256.5 L 227 322 L 276 322 L 276 344 L 227 344 L 227 398 L 205 398 Z" />
+                                <path d="M 285 256.5 L 307 293.1 L 307 362.5 A 35.5 35.5 0 0 1 236 362.5 L 236 353 L 258 353 L 258 362.5 A 13.5 13.5 0 0 0 285 362.5 Z" />
+                                <path d="M 316 308.1 L 358.5 379 L 346.9 398 L 298.3 398 A 44.5 44.5 0 0 0 316 362.5 Z" />
+                            </clipPath>
+                        </defs>
 
-                        <linearGradient id="grad-h-left" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#29E384" />
-                            <stop offset="100%" stop-color="#13BC6B" />
-                        </linearGradient>
-                        <linearGradient id="grad-h-right" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#16C470" />
-                            <stop offset="100%" stop-color="#0E9E63" />
-                        </linearGradient>
-                        <linearGradient id="grad-h-bar-top" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#52F79B" />
-                            <stop offset="100%" stop-color="#2CE284" />
-                        </linearGradient>
-                        <linearGradient id="grad-h-bar-bot" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#14BA6D" />
-                            <stop offset="100%" stop-color="#0C925E" />
-                        </linearGradient>
-
-                        <linearGradient id="grad-j-top" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#82FAFF" />
-                            <stop offset="100%" stop-color="#34E1FA" />
-                        </linearGradient>
-                        <linearGradient id="grad-j-inner" x1="85%" y1="5%" x2="15%" y2="95%">
-                            <stop offset="0%" stop-color="#2BE0FA" />
-                            <stop offset="48%" stop-color="#18C984" />
-                            <stop offset="100%" stop-color="#24DE7E" />
-                        </linearGradient>
-                        <linearGradient id="grad-j-outer" x1="85%" y1="10%" x2="15%" y2="95%">
-                            <stop offset="0%" stop-color="#12B0C9" />
-                            <stop offset="50%" stop-color="#0E9F72" />
-                            <stop offset="100%" stop-color="#0A875E" />
-                        </linearGradient>
-
-                        <linearGradient id="grad-wing-r-bright" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#7CF9FF" />
-                            <stop offset="100%" stop-color="#2ADDF9" />
-                        </linearGradient>
-                        <linearGradient id="grad-wing-r-mid" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#18C2E4" />
-                            <stop offset="100%" stop-color="#0E9AB9" />
-                        </linearGradient>
-
-                        <linearGradient id="grad-glint" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
-                            <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.45" />
-                            <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.45" />
-                            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-                        </linearGradient>
-
-                        <clipPath id="crystals-clip">
-                            <polygon points="236,211 256,228 276,211 276,313 236,313" />
-                            <polygon points="196,308.1 153.5,379 165.1,398 196,398" />
-                            <path d="M 205 293.1 L 227 256.5 L 227 322 L 276 322 L 276 344 L 227 344 L 227 398 L 205 398 Z" />
-                            <path d="M 285 256.5 L 307 293.1 L 307 362.5 A 35.5 35.5 0 0 1 236 362.5 L 236 353 L 258 353 L 258 362.5 A 13.5 13.5 0 0 0 285 362.5 Z" />
-                            <path d="M 316 308.1 L 358.5 379 L 346.9 398 L 298.3 398 A 44.5 44.5 0 0 0 316 362.5 Z" />
-                        </clipPath>
-                    </defs>
-
-                    <g id="layer-flask-frame">
-                        <path id="flask-outline"
-                              d="M 256 165.5 L 301.5 165.5 L 301.5 188.5 L 290.5 188.5 L 290.5 237.5 L 375.5 379 L 355 412.5 L 157 412.5 L 136.5 379 L 221.5 237.5 L 221.5 188.5 L 210.5 188.5 L 210.5 165.5 Z"
-                              fill="none"
-                              stroke="#E4EAEF"
-                              stroke-width="11"
-                              stroke-linejoin="miter"
-                              stroke-miterlimit="10"
-                              pathLength="100" />
-                    </g>
-
-                    <g id="layer-crystals" shape-rendering="geometricPrecision">
-                        <g id="crystal-neck" class="crystal-piece">
-                            <polygon points="236,211 256,228 276,211 276,313 236,313" fill="#14C26E" />
-                            <polygon points="276,211 276,245 256,228" fill="url(#grad-neck-cyan)" />
-                            <polygon points="236,211 256,228 276,245 256,281" fill="url(#grad-neck-bright)" />
-                            <polygon points="236,211 256,281 236,313" fill="url(#grad-neck-left)" />
-                            <polygon points="276,245 276,313 256,281" fill="url(#grad-neck-right)" />
-                            <polygon points="236,313 256,281 276,313" fill="url(#grad-neck-bottom)" />
+                        <g id="layer-flask-frame">
+                            <path id="flask-outline"
+                                  d="M 256 165.5 L 301.5 165.5 L 301.5 188.5 L 290.5 188.5 L 290.5 237.5 L 375.5 379 L 355 412.5 L 157 412.5 L 136.5 379 L 221.5 237.5 L 221.5 188.5 L 210.5 188.5 L 210.5 165.5 Z"
+                                  fill="none"
+                                  stroke="#E4EAEF"
+                                  stroke-width="11"
+                                  stroke-linejoin="miter"
+                                  stroke-miterlimit="10"
+                                  pathLength="100" />
                         </g>
 
-                        <g id="crystal-left-wing" class="crystal-piece">
-                            <polygon points="196,308.1 153.5,379 165.1,398 196,398" fill="#14C26E" />
-                            <polygon points="196,308.1 153.5,379 178,371" fill="url(#grad-wing-l-bright)" />
-                            <polygon points="196,308.1 178,371 196,398" fill="url(#grad-wing-l-mid)" />
-                            <polygon points="153.5,379 165.1,398 178,371" fill="#0D9D64" />
-                            <polygon points="165.1,398 196,398 178,371" fill="#098258" />
-                        </g>
-
-                        <g id="crystal-letter-h" class="crystal-piece">
-                            <path d="M 205 293.1 L 227 256.5 L 227 322 L 276 322 L 276 344 L 227 344 L 227 398 L 205 398 Z" fill="#14C26E" />
-                            <polygon points="205,293.1 227,256.5 216,297" fill="#52F79B" />
-                            <polygon points="205,293.1 216,297 216,387 205,398" fill="url(#grad-h-left)" />
-                            <polygon points="227,256.5 227,322 216,333 216,297" fill="url(#grad-h-right)" />
-                            <polygon points="216,333 227,344 227,398 216,387" fill="#0E9B63" />
-                            <polygon points="205,398 216,387 227,398" fill="#098359" />
-                            <polygon points="227,322 276,322 265,333 216,333" fill="url(#grad-h-bar-top)" />
-                            <polygon points="216,333 265,333 276,344 227,344" fill="url(#grad-h-bar-bot)" />
-                            <polygon points="276,322 276,344 265,333" fill="#19C975" />
-                        </g>
-
-                        <g id="crystal-letter-j" class="crystal-piece">
-                            <path d="M 285 256.5 L 307 293.1 L 307 362.5 A 35.5 35.5 0 0 1 236 362.5 L 236 353 L 258 353 L 258 362.5 A 13.5 13.5 0 0 0 285 362.5 Z" fill="#14B88E" />
-                            <polygon points="285,256.5 307,293.1 296,297" fill="url(#grad-j-top)" />
-                            <path d="M 258 353 L 258 362.5 A 13.5 13.5 0 0 0 285 362.5 L 285 256.5 L 296 297 L 296 362.5 A 24.5 24.5 0 0 1 247 362.5 Z" fill="url(#grad-j-inner)" />
-                            <path d="M 307 293.1 L 307 362.5 A 35.5 35.5 0 0 1 236 362.5 L 236 353 L 247 362.5 A 24.5 24.5 0 0 0 296 362.5 L 296 297 Z" fill="url(#grad-j-outer)" />
-                            <polygon points="236,353 258,353 247,362.5" fill="#52F79B" />
-                        </g>
-
-                        <g id="crystal-right-wing" class="crystal-piece">
-                            <path d="M 316 308.1 L 358.5 379 L 346.9 398 L 298.3 398 A 44.5 44.5 0 0 0 316 362.5 Z" fill="#16BEE0" />
-                            <polygon points="316,308.1 358.5,379 334,371" fill="url(#grad-wing-r-bright)" />
-                            <path d="M 316 308.1 L 334 371 L 298.3 398 A 44.5 44.5 0 0 0 316 362.5 Z" fill="url(#grad-wing-r-mid)" />
-                            <polygon points="358.5,379 346.9,398 334,371" fill="#0EA9CA" />
-                            <polygon points="298.3,398 346.9,398 334,371" fill="#098BA6" />
-                        </g>
-                    </g>
-
-                    <g id="layer-glint" clip-path="url(#crystals-clip)" pointer-events="none">
-                        <rect id="glint-bar" x="-160" y="180" width="90" height="280" fill="url(#grad-glint)" transform="skewX(-25)" />
-                    </g>
-
-                    <g id="layer-sparks" shape-rendering="crispEdges">
-                        <g id="sparks-neck">
-                            <rect id="spark-neck-low" x="251" y="197" width="9" height="9" fill="#19C26E" />
-                            <rect id="spark-neck-high" x="263" y="182" width="6" height="6" fill="#20C975" />
-                        </g>
-
-                        <g id="sparks-rising">
-                            <g id="spark-cross-amber">
-                                <rect x="234" y="117" width="9.5" height="9.5" fill="#FFC83D" />
-                                <rect x="224.5" y="126.5" width="9.5" height="9.5" fill="#FFBA26" />
-                                <rect x="234" y="126.5" width="9.5" height="9.5" fill="#FF9811" />
-                                <rect x="243.5" y="126.5" width="9.5" height="9.5" fill="#F2760A" />
-                                <rect x="234" y="136" width="9.5" height="9.5" fill="#F5820B" />
+                        <g id="layer-crystals" shape-rendering="geometricPrecision">
+                            <g id="crystal-neck" class="crystal-piece">
+                                <polygon points="236,211 256,228 276,211 276,313 236,313" fill="#14C26E" />
+                                <polygon points="276,211 276,245 256,228" fill="url(#grad-neck-cyan)" />
+                                <polygon points="236,211 256,228 276,245 256,281" fill="url(#grad-neck-bright)" />
+                                <polygon points="236,211 256,281 236,313" fill="url(#grad-neck-left)" />
+                                <polygon points="276,245 276,313 256,281" fill="url(#grad-neck-right)" />
+                                <polygon points="236,313 256,281 276,313" fill="url(#grad-neck-bottom)" />
                             </g>
-
-                            <g id="spark-cross-cyan">
-                                <rect x="272" y="102.5" width="7.5" height="7.5" fill="#7DF6FF" />
-                                <rect x="264.5" y="110" width="7.5" height="7.5" fill="#52ECFF" />
-                                <rect x="272" y="110" width="7.5" height="7.5" fill="#28D4F4" />
-                                <rect x="279.5" y="110" width="7.5" height="7.5" fill="#14B8E0" />
-                                <rect x="272" y="117.5" width="7.5" height="7.5" fill="#0F9FC8" />
+                            <g id="crystal-left-wing" class="crystal-piece">
+                                <polygon points="196,308.1 153.5,379 165.1,398 196,398" fill="#14C26E" />
+                                <polygon points="196,308.1 153.5,379 178,371" fill="url(#grad-wing-l-bright)" />
+                                <polygon points="196,308.1 178,371 196,398" fill="url(#grad-wing-l-mid)" />
+                                <polygon points="153.5,379 165.1,398 178,371" fill="#0D9D64" />
+                                <polygon points="165.1,398 196,398 178,371" fill="#098258" />
                             </g>
-
-                            <rect id="spark-sq-cyan-low" x="264" y="141" width="9" height="9" fill="#1ACAE8" />
-                            <rect id="spark-sq-amber-mid" x="244" y="92" width="9" height="9" fill="#FFA91B" />
-                            <rect id="spark-sq-cyan-high" x="261" y="79" width="6" height="6" fill="#22CBEB" />
-                            <rect id="spark-dot-amber" x="248" y="67" width="4" height="4" fill="#F59B16" />
-                            <rect id="spark-dot-cyan" x="256" y="57" width="2.5" height="2.5" fill="#29C8E8" />
+                            <g id="crystal-letter-h" class="crystal-piece">
+                                <path d="M 205 293.1 L 227 256.5 L 227 322 L 276 322 L 276 344 L 227 344 L 227 398 L 205 398 Z" fill="#14C26E" />
+                                <polygon points="205,293.1 227,256.5 216,297" fill="#52F79B" />
+                                <polygon points="205,293.1 216,297 216,387 205,398" fill="url(#grad-h-left)" />
+                                <polygon points="227,256.5 227,322 216,333 216,297" fill="url(#grad-h-right)" />
+                                <polygon points="216,333 227,344 227,398 216,387" fill="#0E9B63" />
+                                <polygon points="205,398 216,387 227,398" fill="#098359" />
+                                <polygon points="227,322 276,322 265,333 216,333" fill="url(#grad-h-bar-top)" />
+                                <polygon points="216,333 265,333 276,344 227,344" fill="url(#grad-h-bar-bot)" />
+                                <polygon points="276,322 276,344 265,333" fill="#19C975" />
+                            </g>
+                            <g id="crystal-letter-j" class="crystal-piece">
+                                <path d="M 285 256.5 L 307 293.1 L 307 362.5 A 35.5 35.5 0 0 1 236 362.5 L 236 353 L 258 353 L 258 362.5 A 13.5 13.5 0 0 0 285 362.5 Z" fill="#14B88E" />
+                                <polygon points="285,256.5 307,293.1 296,297" fill="url(#grad-j-top)" />
+                                <path d="M 258 353 L 258 362.5 A 13.5 13.5 0 0 0 285 362.5 L 285 256.5 L 296 297 L 296 362.5 A 24.5 24.5 0 0 1 247 362.5 Z" fill="url(#grad-j-inner)" />
+                                <path d="M 307 293.1 L 307 362.5 A 35.5 35.5 0 0 1 236 362.5 L 236 353 L 247 362.5 A 24.5 24.5 0 0 0 296 362.5 L 296 297 Z" fill="url(#grad-j-outer)" />
+                                <polygon points="236,353 258,353 247,362.5" fill="#52F79B" />
+                            </g>
+                            <g id="crystal-right-wing" class="crystal-piece">
+                                <path d="M 316 308.1 L 358.5 379 L 346.9 398 L 298.3 398 A 44.5 44.5 0 0 0 316 362.5 Z" fill="#16BEE0" />
+                                <polygon points="316,308.1 358.5,379 334,371" fill="url(#grad-wing-r-bright)" />
+                                <path d="M 316 308.1 L 334 371 L 298.3 398 A 44.5 44.5 0 0 0 316 362.5 Z" fill="url(#grad-wing-r-mid)" />
+                                <polygon points="358.5,379 346.9,398 334,371" fill="#0EA9CA" />
+                                <polygon points="298.3,398 346.9,398 334,371" fill="#098BA6" />
+                            </g>
                         </g>
-                    </g>
-                </svg>
 
-                <div class="flex flex-col">
-                    <span class="font-bold tracking-tight text-slate-100 text-lg leading-none">
-                        Har<span class="text-cyan-400">Jou</span> Labs
-                    </span>
-                    <span class="font-pixel text-[10px] tracking-wider text-emerald-400/90 mt-1">
-                        CRAFTED PLAY &bull; SMALL GEMS
-                    </span>
+                        <g id="layer-glint" clip-path="url(#crystals-clip)" pointer-events="none">
+                            <rect id="glint-bar" x="-160" y="180" width="90" height="280" fill="url(#grad-glint)" transform="skewX(-25)" />
+                        </g>
+
+                        <g id="layer-sparks" shape-rendering="crispEdges">
+                            <g id="sparks-neck">
+                                <rect id="spark-neck-low" x="251" y="197" width="9" height="9" fill="#19C26E" />
+                                <rect id="spark-neck-high" x="263" y="182" width="6" height="6" fill="#20C975" />
+                            </g>
+                            <g id="sparks-rising">
+                                <g id="spark-cross-amber">
+                                    <rect x="234" y="117" width="9.5" height="9.5" fill="#FFC83D" />
+                                    <rect x="224.5" y="126.5" width="9.5" height="9.5" fill="#FFBA26" />
+                                    <rect x="234" y="126.5" width="9.5" height="9.5" fill="#FF9811" />
+                                    <rect x="243.5" y="126.5" width="9.5" height="9.5" fill="#F2760A" />
+                                    <rect x="234" y="136" width="9.5" height="9.5" fill="#F5820B" />
+                                </g>
+                                <g id="spark-cross-cyan">
+                                    <rect x="272" y="102.5" width="7.5" height="7.5" fill="#7DF6FF" />
+                                    <rect x="264.5" y="110" width="7.5" height="7.5" fill="#52ECFF" />
+                                    <rect x="272" y="110" width="7.5" height="7.5" fill="#28D4F4" />
+                                    <rect x="279.5" y="110" width="7.5" height="7.5" fill="#14B8E0" />
+                                    <rect x="272" y="117.5" width="7.5" height="7.5" fill="#0F9FC8" />
+                                </g>
+                                <rect id="spark-sq-cyan-low" x="264" y="141" width="9" height="9" fill="#1ACAE8" />
+                                <rect id="spark-sq-amber-mid" x="244" y="92" width="9" height="9" fill="#FFA91B" />
+                                <rect id="spark-sq-cyan-high" x="261" y="79" width="6" height="6" fill="#22CBEB" />
+                                <rect id="spark-dot-amber" x="248" y="67" width="4" height="4" fill="#F59B16" />
+                                <rect id="spark-dot-cyan" x="256" y="57" width="2.5" height="2.5" fill="#29C8E8" />
+                            </g>
+                        </g>
+                    </svg>
                 </div>
-            </a>
+                <div>
+                    <div class="text-base font-bold tracking-tight text-white leading-tight">
+                        Har<span class="text-emerald-400">Jou</span> Labs
+                    </div>
+                    <div class="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
+                        Crafted Play &bull; Small Gems
+                    </div>
+                </div>
+            </button>
 
-            <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-                <a href="#astrocurve" class="hover:text-cyan-400 transition-colors">Astrocurve</a>
-                <a href="#tooling" class="hover:text-emerald-400 transition-colors">Tooling</a>
-                <a href="#ethos" class="hover:text-amber-400 transition-colors">Studio Ethos</a>
-                <button onclick="openPrivacyModal()" class="hover:text-slate-100 transition-colors cursor-pointer">Privacy Policy</button>
-                <a href="#contact" class="px-3.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 border border-slate-700 transition-all">
-                    Contact
-                </a>
+            <!-- Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#astrocurve" class="hover:text-cyan-300 transition-colors">Astrocurve</a>
+                <a href="#craft" class="hover:text-emerald-300 transition-colors">What We Build</a>
+                <a href="#about" class="hover:text-amber-300 transition-colors">About</a>
+                <a href="#contact" class="hover:text-white transition-colors">Connect</a>
+                <button type="button" onclick="openPrivacyModal()" class="text-slate-400 hover:text-white transition-colors cursor-pointer">Privacy</button>
             </nav>
 
-            <!-- Mobile Menu Button -->
-            <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 focus:outline-none" aria-label="Toggle Menu">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
-            </button>
-        </div>
-
-        <!-- Mobile Dropdown -->
-        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-[#090d16] px-4 py-4 space-y-3 text-sm">
-            <a href="#astrocurve" class="block py-1.5 text-slate-300 hover:text-cyan-400">Astrocurve (In Development)</a>
-            <a href="#tooling" class="block py-1.5 text-slate-300 hover:text-emerald-400">Developer & Security Tooling</a>
-            <a href="#ethos" class="block py-1.5 text-slate-300 hover:text-amber-400">Studio Ethos</a>
-            <button onclick="openPrivacyModal()" class="block py-1.5 text-left w-full text-slate-300 hover:text-white">Privacy Policy</button>
-            <a href="#contact" class="block py-2 text-center rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-medium">Contact Studio</a>
+            <!-- Primary Header CTA -->
+            <a href="#waitlist" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-300 text-xs sm:text-sm font-semibold transition-all">
+                Join Dispatches
+            </a>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main id="top" class="flex-grow">
+    <main class="flex-1">
 
-        <!-- Hero Section -->
-        <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6 overflow-hidden">
-            <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Left Column: Studio Pitch -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-xs font-mono text-emerald-300 shadow-sm">
+        <!-- =================================================================
+             HERO + INTERACTIVE ASTROCURVE TEASER
+             ================================================================= -->
+        <section id="astrocurve" class="py-14 sm:py-20 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Left: Studio Pitch -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-mono text-xs">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>STATUS: R&amp;D ACTIVE // INDIANA, USA</span>
+                        INDIE GAMES &amp; RESILIENT DEV TOOLS
                     </div>
 
-                    <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-white leading-[1.12]">
-                        Precision-cut indie games &amp; 
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-300">
-                            hardened dev tools.
+                    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
+                        Crafted play.<br />
+                        <span class="bg-gradient-to-r from-emerald-300 via-cyan-300 to-amber-300 bg-clip-text text-transparent">
+                            Small, sharp software gems.
                         </span>
                     </h1>
 
-                    <p class="text-base sm:text-lg text-slate-300/90 max-w-2xl leading-relaxed">
-                        <strong class="text-white font-semibold">HarJou Labs</strong> blends disciplined systems engineering with tactile, systems-driven play. Drawing inspiration from French <em>jouer</em> (to play) and <em>bijoux</em> (small crafted gems), we build compact, resilient software and worlds designed to last.
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+                        <strong>HarJou Labs</strong> is an independent game studio and engineering workshop. We build tactile, replayable games alongside focused open-source developer and security utilities.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
-                        <a href="#astrocurve" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-semibold text-sm shadow-lg shadow-cyan-500/20 transition-all flex items-center gap-2">
-                            <span>Explore Astrocurve</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#waitlist" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-semibold text-sm shadow-lg shadow-emerald-500/15 transition-all">
+                            Get Astrocurve Playtest Updates
                         </a>
-                        <a href="#tooling" class="px-5 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700/80 font-medium text-sm transition-all">
-                            Open-Source &amp; Signing Tools
+                        <a href="https://github.com/HarjouLabs" target="_blank" rel="noopener noreferrer"
+                           class="px-5 py-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-sm transition-all">
+                            Explore GitHub &rarr;
                         </a>
-                    </div>
-
-                    <!-- Platform Targets Strip -->
-                    <div class="pt-4 border-t border-slate-800/70 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-slate-400">
-                        <span class="text-slate-500 uppercase tracking-wider">Target Platforms:</span>
-                        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Linux</span>
-                        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Windows</span>
-                        <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Android</span>
-                        <span class="flex items-center gap-1.5 text-slate-500">+ Steam &amp; iOS Roadmap</span>
                     </div>
                 </div>
 
-                <!-- Right Column: Interactive HD-2D Astrocurve Orbital Teaser -->
-                <div id="astrocurve" class="lg:col-span-5">
-                    <div class="hd2d-card rounded-2xl p-5 sm:p-6 relative overflow-hidden">
-                        <!-- Top Card Header -->
-                        <div class="flex items-center justify-between mb-4">
+                <!-- Right: Interactive Astrocurve Teaser Card -->
+                <div class="lg:col-span-6">
+                    <div class="studio-card rounded-2xl p-5 sm:p-6 space-y-4">
+                        <div class="flex items-center justify-between gap-2">
                             <div>
-                                <span class="font-pixel text-[11px] text-amber-400 tracking-wider uppercase">Project 01 // Teaser</span>
-                                <h2 class="text-xl font-bold text-white tracking-tight">ASTROCURVE</h2>
+                                <span class="font-pixel text-[11px] text-cyan-400 uppercase tracking-wider">In Development // Prototype</span>
+                                <h2 class="text-xl font-bold text-white">Astrocurve</h2>
                             </div>
-                            <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/30 font-mono text-[11px] text-cyan-300">
-                                PROTOTYPING
+                            <span class="px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 font-mono text-[11px] text-amber-300">
+                                INTERACTIVE TEASER
                             </span>
                         </div>
 
-                        <!-- Interactive HTML5 Canvas Simulation -->
-                        <div class="relative rounded-xl overflow-hidden border border-slate-700/80 astro-stage aspect-[16/11] mb-4">
-                            <canvas id="astroCanvas" class="w-full h-full block cursor-crosshair"></canvas>
-                            <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between pointer-events-none text-[11px] font-mono text-slate-400">
-                                <span>GRAVITY WELL // TRAJECTORY PREVIEW</span>
-                                <span class="text-cyan-300/90">[Click/Tap to Pulse]</span>
+                        <!-- Live Canvas Preview -->
+                        <div class="relative rounded-xl overflow-hidden border border-slate-700/80 astro-stage">
+                            <canvas id="astroCanvas" class="w-full h-56 sm:h-64 block cursor-crosshair" aria-label="Interactive Astrocurve orbital trajectory preview"></canvas>
+                            <div class="pointer-events-none absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                                <span>TAP / CLICK FOR GRAVITY PULSE</span>
+                                <span id="pulseReadout" class="text-cyan-300">ORBIT STABLE</span>
                             </div>
                         </div>
 
-                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                            Navigate gravitational slingshots, plot curved orbital trajectories, and thread tight celestial needles in a tactile space arcade experience.
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            A tactile space arcade experience built around orbital trajectories, gravity slingshots, and crisp feedback loops—designed for native desktop and mobile play.
                         </p>
 
                         <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs font-mono">
-                            <span class="text-slate-400">Engine: Cross-Platform Native</span>
-                            <a href="#contact" class="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors">
+                            <span class="text-slate-400">Targets: Linux &bull; Windows &bull; Android</span>
+                            <a href="#waitlist" class="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors">
                                 Request Playtest Updates &rarr;
                             </a>
                         </div>
@@ -493,148 +462,209 @@
             </div>
         </section>
 
-        <!-- Dual Pillars: Games & Hardened Tooling -->
-        <section id="tooling" class="py-16 px-4 sm:px-6 border-t border-slate-800/60 bg-slate-950/40">
-            <div class="max-w-6xl mx-auto">
-                <div class="max-w-2xl mb-12">
-                    <span class="font-pixel text-xs text-emerald-400 tracking-wider uppercase">Two Disciplines, One Craft</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1.5">Built for Players &amp; Builders</h2>
-                    <p class="text-slate-400 text-sm sm:text-base mt-2">
-                        We build the infrastructure we wish existed—then use those exact pipelines to ship crisp, responsive indie games.
-                    </p>
+        <!-- =================================================================
+             WHAT WE BUILD (DUAL FOCUS: GAMES + TOOLING)
+             ================================================================= -->
+        <section id="craft" class="py-14 px-4 sm:px-6 border-t border-slate-800/60">
+            <div class="max-w-6xl mx-auto space-y-8">
+                <div class="max-w-2xl space-y-2">
+                    <span class="font-pixel text-xs text-emerald-400 uppercase tracking-wider">Studio Focus</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Two Tracks, One Craft</h2>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-6">
-                    <!-- Pillar 1: Indie Games -->
-                    <div class="hd2d-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
-                        <div>
-                            <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mb-5">
-                                <!-- Pixel Gem / Play Icon -->
-                                <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polygon points="12 2 21 8.5 21 15.5 12 22 3 15.5 3 8.5 12 2"/>
-                                    <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"/>
-                                </svg>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-2">Tactile Indie Games</h3>
-                            <p class="text-sm text-slate-300 leading-relaxed mb-5">
-                                Focused, replayable mechanics paired with layered visual depth—combining crisp craftsmanship, dynamic lighting, and responsive physics across desktop and mobile.
-                            </p>
+                    <!-- Indie Games -->
+                    <div class="studio-card rounded-2xl p-6 sm:p-7 space-y-4">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 font-pixel text-sm">
+                            01
                         </div>
-                        <ul class="space-y-2 text-xs font-mono text-slate-400 border-t border-slate-800/80 pt-4">
-                            <li class="flex items-center gap-2"><span class="text-amber-400">&#9632;</span> Zero-bloat gameplay loops &amp; fair player respect</li>
-                            <li class="flex items-center gap-2"><span class="text-amber-400">&#9632;</span> Native Linux, Windows, &amp; Android builds</li>
-                            <li class="flex items-center gap-2"><span class="text-amber-400">&#9632;</span> Upcoming debut: <span class="text-slate-200">Astrocurve</span></li>
-                        </ul>
+                        <h3 class="text-xl font-bold text-white">Tactile Indie Games</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Focused, replayable games with layered visual depth, responsive mechanics, and zero bloat. Built natively for Linux, Windows, and mobile platforms without heavy runtime baggage.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-1 font-mono text-[11px] text-slate-300">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Astrocurve</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Cross-Platform Native</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Arcade Systems</span>
+                        </div>
                     </div>
 
-                    <!-- Pillar 2: Developer & Security Tooling -->
-                    <div class="hd2d-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
-                        <div>
-                            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mb-5">
-                                <!-- Shield / Key Icon -->
-                                <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                                    <circle cx="12" cy="11" r="2"/>
-                                    <path d="M12 13v3"/>
-                                </svg>
-                            </div>
-                            <h3 class="text-xl font-bold text-white mb-2">Hardened Tooling &amp; Release Pipelines</h3>
-                            <p class="text-sm text-slate-300 leading-relaxed mb-5">
-                                Open-source utilities for cryptographic code-signing, ephemeral CI/CD orchestration, and reproducible cross-platform artifact verification.
-                            </p>
+                    <!-- Open-Source & Security Tooling -->
+                    <div class="studio-card rounded-2xl p-6 sm:p-7 space-y-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 font-pixel text-sm">
+                            02
                         </div>
-                        <ul class="space-y-2 text-xs font-mono text-slate-400 border-t border-slate-800/80 pt-4">
-                            <li class="flex items-center gap-2"><span class="text-emerald-400">&#9632;</span> Isolated signing workflows &amp; secrets hygiene</li>
-                            <li class="flex items-center gap-2"><span class="text-emerald-400">&#9632;</span> Permissively licensed open-source components</li>
-                            <li class="flex items-center gap-2"><span class="text-emerald-400">&#9632;</span> Public repositories launching soon</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Studio Ethos / Name Origin -->
-        <section id="ethos" class="py-16 px-4 sm:px-6 border-t border-slate-800/60">
-            <div class="max-w-5xl mx-auto">
-                <div class="hd2d-card rounded-2xl p-6 sm:p-10 border-slate-700/60">
-                    <div class="grid md:grid-cols-12 gap-8 items-center">
-                        <div class="md:col-span-4 flex flex-col items-center text-center p-4 rounded-xl bg-slate-950/60 border border-slate-800">
-                            <span class="font-pixel text-2xl sm:text-3xl text-white tracking-widest mb-2">
-                                HAR<span class="text-cyan-400">JOU</span>
-                            </span>
-                            <span class="font-mono text-xs text-slate-400">/hɑːr-ˈʒuː/ &bull; "har-joo"</span>
-                            <div class="w-full h-px bg-slate-800 my-4"></div>
-                            <div class="grid grid-cols-2 gap-3 w-full text-left font-mono text-xs">
-                                <div class="p-2.5 rounded-lg bg-slate-900/90 border border-emerald-500/20">
-                                    <div class="text-emerald-400 font-semibold">JOUER</div>
-                                    <div class="text-slate-400 text-[11px] mt-0.5">To play &amp; explore</div>
-                                </div>
-                                <div class="p-2.5 rounded-lg bg-slate-900/90 border border-amber-500/20">
-                                    <div class="text-amber-400 font-semibold">BIJOUX</div>
-                                    <div class="text-slate-400 text-[11px] mt-0.5">Small crafted gems</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="md:col-span-8 space-y-4">
-                            <span class="font-pixel text-xs text-cyan-400 uppercase tracking-wider">The Studio Philosophy</span>
-                            <h2 class="text-2xl font-bold text-white">Crafted Play &amp; Small Gems</h2>
-                            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                                <strong class="text-white">HarJou Labs</strong> builds small, sharply cut indie games and resilient developer and security tools—favoring tight execution, clean systems, and software that feels good to play and use.
-                            </p>
-                            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                                The name pairs the spirit of French <em>jouer</em> ("to play") with <em>bijoux</em> ("little gems"), capturing a focus on compact, high-craft creations rather than bloated software suites.
-                            </p>
-                            <p class="text-xs font-mono text-slate-400 pt-1">
-                                Led by Tom Harning with creative collaboration from Jamela &mdash; rooted in the names Harning &amp; Bijoux.
-                            </p>
+                        <h3 class="text-xl font-bold text-white">Open-Source &amp; Signing Tooling</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Small, dependable developer utilities born out of shipping our own software—covering reproducible builds, automated release pipelines, and cryptographic code-signing workflows.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-1 font-mono text-[11px] text-slate-300">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Code Signing</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">CI/CD Automation</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Open Source</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact & Verification Channels -->
+        <!-- =================================================================
+             ABOUT / STUDIO PHILOSOPHY (JOUER + BIJOUX)
+             ================================================================= -->
+        <section id="about" class="py-14 px-4 sm:px-6 border-t border-slate-800/60">
+            <div class="max-w-4xl mx-auto">
+                <div class="studio-card rounded-2xl p-6 sm:p-10 space-y-6">
+                    <div class="space-y-2">
+                        <span class="font-pixel text-xs text-amber-400 uppercase tracking-wider">The Name</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">About HarJou Labs</h2>
+                    </div>
+
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        HarJou Labs (pronounced <em>Har-joo</em>) builds focused games and dependable developer utilities. We care about tight execution, clean systems, and software that feels good to play and use.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-4 space-y-1">
+                            <div class="font-pixel text-xs text-cyan-400 tracking-wider">JOUER</div>
+                            <div class="text-sm font-semibold text-white">French: &ldquo;to play&rdquo;</div>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Curiosity, experimentation, and tactile game feel at the heart of every prototype.
+                            </p>
+                        </div>
+                        <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-4 space-y-1">
+                            <div class="font-pixel text-xs text-emerald-400 tracking-wider">BIJOUX</div>
+                            <div class="text-sm font-semibold text-white">French: &ldquo;small crafted gems&rdquo;</div>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Tightly scoped, sharply cut software and games built with care rather than bloat.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-400 italic pt-1 border-t border-slate-800/80">
+                        An independent studio rooted in Harning &amp; Bijoux&mdash;operated by Harjou Labs LLC in Indiana.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             CONNECT WITH THE LAB (KIT WAITLIST + SOCIALS + DIRECT EMAILS)
+             ================================================================= -->
         <section id="contact" class="py-16 px-4 sm:px-6 border-t border-slate-800/60 bg-slate-950/50">
-            <div class="max-w-4xl mx-auto text-center space-y-6">
-                <span class="font-pixel text-xs text-amber-400 uppercase tracking-wider">Connect With The Lab</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-white">Inquiries, Support &amp; Disclosures</h2>
-                <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
-                    Reach out directly for studio inquiries, player support, press, or security disclosures.
-                </p>
+            <div class="max-w-4xl mx-auto text-center space-y-8">
+                <div class="space-y-3">
+                    <span class="font-pixel text-xs text-amber-400 uppercase tracking-wider">Connect With The Lab</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Updates, Socials &amp; Direct Contact</h2>
+                    <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
+                        Join the dispatch list for <em>Astrocurve</em> playtests, follow our progress, or reach out directly.
+                    </p>
+                </div>
 
-                <div class="grid sm:grid-cols-3 gap-4 pt-4 text-left">
-                    <!-- General Contact -->
-                    <div class="hd2d-card rounded-xl p-4 flex flex-col justify-between">
+                <!-- Kit (ConvertKit) Ready Waitlist & Studio Dispatches Form -->
+                <div id="waitlist" class="studio-card rounded-2xl p-6 sm:p-8 text-left max-w-2xl mx-auto border-cyan-500/25">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                         <div>
-                            <div class="text-xs font-mono text-cyan-400 mb-1">GENERAL &amp; PRESS</div>
-                            <div class="text-sm font-semibold text-white break-all">contact@harjoulabs.com</div>
+                            <span class="font-pixel text-[11px] text-emerald-400 uppercase tracking-wider">Studio Dispatches // Kit</span>
+                            <h3 class="text-lg font-bold text-white mt-0.5">Get Astrocurve Playtest &amp; Release Notes</h3>
                         </div>
-                        <button onclick="copyEmail('contact@harjoulabs.com', this)" class="mt-4 w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 transition-colors cursor-pointer">
-                            Copy Address
-                        </button>
+                        <span class="self-start sm:self-center px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/25 font-mono text-[11px] text-emerald-300">
+                            DOUBLE OPT-IN
+                        </span>
                     </div>
 
-                    <!-- Player & App Support -->
-                    <div class="hd2d-card rounded-xl p-4 flex flex-col justify-between">
-                        <div>
-                            <div class="text-xs font-mono text-emerald-400 mb-1">PLAYER &amp; APP SUPPORT</div>
-                            <div class="text-sm font-semibold text-white break-all">support@harjoulabs.com</div>
-                        </div>
-                        <button onclick="copyEmail('support@harjoulabs.com', this)" class="mt-4 w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 transition-colors cursor-pointer">
-                            Copy Address
+                    <form id="waitlistForm"
+                          action="https://app.convertkit.com/forms/10261492/subscriptions"
+                          method="post"
+                          class="flex flex-col sm:flex-row gap-3">
+                        <label for="waitlistEmail" class="sr-only">Email address</label>
+                        <input id="waitlistEmail"
+                               name="email_address"
+                               type="email"
+                               required
+                               autocomplete="email"
+                               placeholder="you@example.com"
+                               class="flex-1 px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700/90 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors" />
+                        <button type="submit"
+                                class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-semibold text-sm shadow-lg shadow-emerald-500/15 transition-all cursor-pointer shrink-0">
+                            Join the List
                         </button>
-                    </div>
+                    </form>
 
-                    <!-- Privacy & Legal -->
-                    <div class="hd2d-card rounded-xl p-4 flex flex-col justify-between">
-                        <div>
-                            <div class="text-xs font-mono text-amber-400 mb-1">PRIVACY &amp; LEGAL</div>
-                            <div class="text-sm font-semibold text-white break-all">legal@harjoulabs.com</div>
-                        </div>
-                        <button onclick="copyEmail('legal@harjoulabs.com', this)" class="mt-4 w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 transition-colors cursor-pointer">
-                            Copy Address
-                        </button>
+                    <div id="waitlistStatus" role="status" aria-live="polite" class="hidden mt-3 px-3.5 py-2.5 rounded-lg text-xs font-mono"></div>
+
+                    <p class="mt-3 text-xs text-slate-400 leading-relaxed">
+                        Occasional milestones only&mdash;no spam, ever. Unsubscribe in one click. See our
+                        <button type="button" onclick="openPrivacyModal()" class="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 cursor-pointer">Privacy Policy</button>.
+                    </p>
+                </div>
+
+                <!-- Social Media Links Bar (with rel="me" verification) -->
+                <div class="pt-2">
+                    <div class="text-xs font-mono text-slate-500 uppercase tracking-wider mb-3">Follow HarJou Labs</div>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <!-- Bluesky -->
+                        <a href="https://bsky.app/profile/harjoulabs.com" target="_blank" rel="me noopener noreferrer"
+                           class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-400/50 text-sm font-medium text-slate-200 hover:text-white transition-all">
+                            <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M5.2 3.8C7.7 5.7 10.4 9.5 12 12.6c1.6-3.1 4.3-6.9 6.8-8.8 1.9-1.4 4.2-2.4 4.2.8 0 .6-.4 5.3-.6 6.1-.8 2.8-3.6 3.5-6.1 3.1 4.4.7 5.5 3.2 3.1 5.7-4.6 4.7-6.6-1.2-7.1-2.7-.1-.3-.2-.5-.3-.5s-.2.2-.3.5c-.5 1.5-2.5 7.4-7.1 2.7-2.4-2.5-1.3-5 3.1-5.7-2.5.4-5.3-.3-6.1-3.1C1.4 9.9 1 5.2 1 4.6c0-3.2 2.3-2.2 4.2-.8z"/>
+                            </svg>
+                            <span>Bluesky</span>
+                        </a>
+
+                        <!-- itch.io -->
+                        <a href="https://harjoulabs.itch.io" target="_blank" rel="me noopener noreferrer"
+                           class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-400/50 text-sm font-medium text-slate-200 hover:text-white transition-all">
+                            <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="6" width="20" height="12" rx="3"/>
+                                <path d="M6 12h4M8 10v4"/>
+                                <circle cx="15.5" cy="11" r="1" fill="currentColor" stroke="none"/>
+                                <circle cx="18" cy="13" r="1" fill="currentColor" stroke="none"/>
+                            </svg>
+                            <span>itch.io</span>
+                        </a>
+
+                        <!-- GitHub -->
+                        <a href="https://github.com/Harjou-Labs" target="_blank" rel="me noopener noreferrer"
+                           class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-emerald-400/50 text-sm font-medium text-slate-200 hover:text-white transition-all">
+                            <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+
+                        <!-- YouTube -->
+                        <a href="https://youtube.com/@harjoulabs" target="_blank" rel="me noopener noreferrer"
+                           class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-rose-400/50 text-sm font-medium text-slate-200 hover:text-white transition-all">
+                            <svg class="w-4 h-4 text-rose-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                            <span>YouTube</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Direct Email Channels -->
+                <div class="grid sm:grid-cols-3 gap-4 pt-2 text-left">
+                    <div class="studio-card rounded-xl p-4 space-y-1.5">
+                        <div class="font-mono text-[11px] text-emerald-400 uppercase">General &amp; Press</div>
+                        <a href="mailto:contact@harjoulabs.com" class="block text-sm font-semibold text-white hover:text-emerald-300 transition-colors break-all">
+                            contact@harjoulabs.com
+                        </a>
+                        <p class="text-xs text-slate-400">Studio inquiries, collaborations, and press.</p>
+                    </div>
+                    <div class="studio-card rounded-xl p-4 space-y-1.5">
+                        <div class="font-mono text-[11px] text-cyan-400 uppercase">Player Support</div>
+                        <a href="mailto:support@harjoulabs.com" class="block text-sm font-semibold text-white hover:text-cyan-300 transition-colors break-all">
+                            support@harjoulabs.com
+                        </a>
+                        <p class="text-xs text-slate-400">Bug reports, gameplay help, and storefronts.</p>
+                    </div>
+                    <div class="studio-card rounded-xl p-4 space-y-1.5">
+                        <div class="font-mono text-[11px] text-amber-400 uppercase">Privacy &amp; Legal</div>
+                        <a href="mailto:legal@harjoulabs.com" class="block text-sm font-semibold text-white hover:text-amber-300 transition-colors break-all">
+                            legal@harjoulabs.com
+                        </a>
+                        <p class="text-xs text-slate-400">Data requests, DMCA, and compliance.</p>
                     </div>
                 </div>
             </div>
@@ -642,46 +672,48 @@
 
     </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-800/80 bg-[#060911] py-8 px-4 sm:px-6 text-xs text-slate-400">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-                <span class="font-semibold text-slate-200">&copy; <span id="yearSpan">2026</span> Harjou Labs LLC</span>
-                <span class="hidden sm:inline text-slate-700">|</span>
-                <span>An Indiana Limited Liability Company</span>
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer class="border-t border-slate-800/80 bg-slate-950 py-8 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="font-mono">
+                &copy; <span id="yearNow">2026</span> Harjou Labs LLC &bull; Indiana, USA
             </div>
-            <div class="flex flex-wrap items-center justify-center gap-5 font-mono">
-                <button onclick="openPrivacyModal()" class="text-cyan-400 hover:text-cyan-300 underline underline-offset-4 cursor-pointer">
-                    Privacy Policy
-                </button>
-                <a href="mailto:support@harjoulabs.com" class="hover:text-slate-200 transition-colors">Support</a>
-                <a href="mailto:security@harjoulabs.com" class="hover:text-slate-200 transition-colors">Security</a>
+            <div class="flex items-center gap-5">
+                <a href="#privacy" onclick="openPrivacyModal(); return false;" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="https://github.com/HarjouLabs" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+                <a href="mailto:contact@harjoulabs.com" class="hover:text-white transition-colors">Contact</a>
             </div>
         </div>
     </footer>
 
-    <!-- Privacy Policy Modal (Storefront & Legal Compliance Ready) -->
-    <div id="privacyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
-        <div class="bg-[#0f172a] border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl">
+    <!-- =====================================================================
+         PRIVACY POLICY MODAL (Accessible via #privacy or footer link)
+         ===================================================================== -->
+    <div id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"
+         class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="studio-card rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden border-slate-700">
             <!-- Modal Header -->
-            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-4 bg-slate-950/60">
                 <div>
-                    <span class="font-mono text-[11px] text-cyan-400 uppercase">Harjou Labs LLC &bull; Compliance &amp; Disclosures</span>
-                    <h2 id="privacyTitle" class="text-lg sm:text-xl font-bold text-white">Privacy Policy</h2>
+                    <h2 id="privacyTitle" class="text-lg font-bold text-white">Privacy Policy</h2>
+                    <p class="text-xs font-mono text-slate-400">Harjou Labs LLC &bull; harjoulabs.com</p>
                 </div>
-                <button onclick="closePrivacyModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Close Privacy Policy">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                <button type="button" onclick="closePrivacyModal()" aria-label="Close Privacy Policy"
+                        class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+                    &times;
                 </button>
             </div>
 
             <!-- Modal Body -->
             <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-300 leading-relaxed">
-                <p class="text-xs font-mono text-slate-400">Effective Date: November 23, 2026 &bull; Entity: Harjou Labs LLC (Indiana, USA)</p>
+                <p class="text-xs font-mono text-slate-400">Effective Date: November 29, 2026 &bull; Entity: Harjou Labs LLC (Indiana, USA)</p>
 
                 <section class="space-y-2">
                     <h3 class="text-base font-semibold text-white">1. Overview</h3>
                     <p>
-                        Harjou Labs LLC ("HarJou Labs," "we," "our," or "us") respects your privacy. This Privacy Policy explains how we handle information across our website (<strong>harjoulabs.com</strong>), our video games (including <em>Astrocurve</em>), and our open-source developer tools.
+                        Harjou Labs LLC (&ldquo;HarJou Labs,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) respects your privacy. This Privacy Policy explains how we handle information across our website (<strong>harjoulabs.com</strong>), our video games (including <em>Astrocurve</em>), and our open-source developer tools.
                     </p>
                 </section>
 
@@ -689,110 +721,107 @@
                     <h3 class="text-base font-semibold text-white">2. Information We Collect</h3>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
                         <li><strong>Website Visits &amp; Privacy-First Analytics:</strong> We do not use advertising trackers, cross-site tracking cookies, or sell personal browsing profiles. To monitor site performance and aggregate traffic trends, we use <strong>Cloudflare Web Analytics</strong> (via <code>static.cloudflareinsights.com</code>), a privacy-first service that collects aggregated page-view and performance metrics without cookies or persistent user fingerprinting. Standard Cloudflare CDN/web server edge logs (such as IP address, user-agent, and request timestamps) may also be processed temporarily for security, DDoS mitigation, and reliability.</li>
+                        <li><strong>Newsletter &amp; Studio Dispatches:</strong> If you opt in to our mailing list, we collect your email address and process subscriptions through <strong>Kit</strong> (formerly ConvertKit) using double opt-in confirmation. Your email is used solely to send occasional studio news, <em>Astrocurve</em> playtest invitations, and release updates. You can unsubscribe at any time via the one-click link in any email.</li>
                         <li><strong>Direct Communications:</strong> If you email us at <code>contact@harjoulabs.com</code>, <code>support@harjoulabs.com</code>, or <code>legal@harjoulabs.com</code>, we retain your email address and message contents solely to respond to and resolve your inquiry.</li>
-                        <li><strong>Games &amp; Storefront Services:</strong> When you download or play our games via third-party storefronts (such as Steam, Google Play, itch.io, or Apple App Store), platform operators may provide aggregated crash diagnostics, platform account identifiers, or entitlement verification strictly necessary to run the game, cloud saves, or leaderboards.</li>
+                        <li><strong>Games &amp; Storefronts:</strong> Our games are designed to minimize data collection. When distributed via third-party storefronts (such as itch.io, Google Play, Steam, or Apple App Store), those platforms may collect crash logs, purchase records, or platform telemetry under their own privacy policies.</li>
                     </ul>
                 </section>
 
                 <section class="space-y-2">
-                    <h3 class="text-base font-semibold text-white">3. How We Use &amp; Share Data</h3>
+                    <h3 class="text-base font-semibold text-white">3. How We Use &amp; Share Information</h3>
                     <p>
-                        We do <strong>not</strong> sell, rent, or trade your personal information to third parties. Data is used strictly to operate, debug, secure, and support our games and software tools, or to comply with applicable legal obligations.
+                        We do not sell or rent your personal information. Data is only shared with essential infrastructure providers strictly needed to deliver our services (such as Cloudflare for hosting/security and Kit for opted-in email dispatches) or when required by law.
                     </p>
                 </section>
 
                 <section class="space-y-2">
-                    <h3 class="text-base font-semibold text-white">4. Children's Privacy (COPPA)</h3>
+                    <h3 class="text-base font-semibold text-white">4. Children&rsquo;s Privacy</h3>
                     <p>
-                        Our websites, tools, and games are not directed to children under the age of 13, and we do not knowingly collect personal information from children under 13. If you believe a child has provided personal data to us, please contact <code>legal@harjoulabs.com</code> so we can promptly delete it.
+                        Our website and mailing list are not directed to children under 13, and we do not knowingly collect personal information from children under 13.
                     </p>
                 </section>
 
                 <section class="space-y-2">
-                    <h3 class="text-base font-semibold text-white">5. Your Privacy Rights &amp; Contact</h3>
+                    <h3 class="text-base font-semibold text-white">5. Your Rights &amp; Contact</h3>
                     <p>
-                        Depending on your jurisdiction (including GDPR in the EEA/UK and CCPA/CPRA in California), you may request access to, correction of, or deletion of personal data we hold about you. To exercise these rights or ask privacy-related questions, contact us at:
+                        You may request access to, correction of, or deletion of any personal information you have provided to us (such as support emails or newsletter subscriptions) by emailing
+                        <a href="mailto:legal@harjoulabs.com" class="text-cyan-400 hover:underline">legal@harjoulabs.com</a>
+                        or <a href="mailto:support@harjoulabs.com" class="text-cyan-400 hover:underline">support@harjoulabs.com</a>.
                     </p>
-                    <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs text-slate-200">
-                        Harjou Labs LLC<br>
-                        Email: <a href="mailto:legal@harjoulabs.com" class="text-cyan-400 underline">legal@harjoulabs.com</a><br>
-                        Support: <a href="mailto:support@harjoulabs.com" class="text-cyan-400 underline">support@harjoulabs.com</a>
-                    </div>
                 </section>
             </div>
 
             <!-- Modal Footer -->
-            <div class="px-6 py-3.5 border-t border-slate-800 flex justify-end">
-                <button onclick="closePrivacyModal()" class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs transition-colors cursor-pointer">
-                    Close Policy
+            <div class="px-6 py-3.5 border-t border-slate-800 bg-slate-950/60 flex justify-end">
+                <button type="button" onclick="closePrivacyModal()"
+                        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+                    Close
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Scripts: Navigation, Clipboard Helper, Hash Routing for #privacy, and Astrocurve Orbital Canvas -->
+    <!-- =====================================================================
+         INTERACTIVE SCRIPTS (Logo Sequence, Kit Waitlist, Astrocurve Canvas, Privacy Modal)
+         ===================================================================== -->
     <script>
-        // Set current year dynamically
-        document.getElementById('yearSpan').textContent = new Date().getFullYear();
+        // 1. Dynamic footer year
+        document.getElementById('yearNow').textContent = new Date().getFullYear();
 
-        // HarJou Flask Logo: Play 3.2s Boot Splash on load, then transition smoothly to 12-FPS Idle Loop
+        // 2. HarJou Labs Flask Logo: 3.2s Boot Splash -> Continuous 12-FPS Idle Loop
         (function initLogoAnimation() {
-            const logoSvg = document.getElementById('harjou-logo');
-            const brandLockup = document.getElementById('brandLockup');
-            if (!logoSvg) return;
+            const svg = document.getElementById('harjou-logo');
+            const btn = document.getElementById('logoReplayBtn');
+            if (!svg) return;
 
-            let bootTimer = null;
+            let settleTimer = null;
+
             function playBootThenIdle() {
-                if (bootTimer) clearTimeout(bootTimer);
-                logoSvg.classList.remove('anim-boot', 'anim-idle');
-                void logoSvg.getBoundingClientRect();
-                logoSvg.classList.add('anim-boot');
-                bootTimer = setTimeout(() => {
-                    logoSvg.classList.remove('anim-boot');
-                    logoSvg.classList.add('anim-idle');
-                }, 3300);
+                if (settleTimer) clearTimeout(settleTimer);
+                svg.classList.remove('anim-idle', 'anim-boot');
+                void svg.getBoundingClientRect();
+                svg.classList.add('anim-boot');
+
+                settleTimer = setTimeout(() => {
+                    svg.classList.remove('anim-boot');
+                    svg.classList.add('anim-idle');
+                }, 3250);
             }
 
-            // Start boot sequence on initial load
             playBootThenIdle();
-
-            // Clicking the studio logo replays the Boot Splash sequence
-            if (brandLockup) {
-                brandLockup.addEventListener('click', playBootThenIdle);
-            }
+            if (btn) btn.addEventListener('click', playBootThenIdle);
         })();
 
-        // Mobile menu toggle
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        // Close mobile menu when clicking a link
-        mobileMenu.querySelectorAll('a, button').forEach(el => {
-            el.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-
-        // Privacy Modal Controls + URL Hash Support (harjoulabs.com/#privacy)
+        // 3. Privacy Policy Modal (supports #privacy direct URL hash)
         const privacyModal = document.getElementById('privacyModal');
+
         function openPrivacyModal() {
+            if (!privacyModal) return;
             privacyModal.classList.remove('hidden');
             privacyModal.classList.add('flex');
-            history.replaceState(null, '', '#privacy');
-        }
-        function closePrivacyModal() {
-            privacyModal.classList.add('hidden');
-            privacyModal.classList.remove('flex');
-            if (window.location.hash === '#privacy') {
-                history.replaceState(null, '', window.location.pathname);
+            document.body.style.overflow = 'hidden';
+            if (window.location.hash !== '#privacy') {
+                history.replaceState(null, '', '#privacy');
             }
         }
-        privacyModal.addEventListener('click', (e) => {
-            if (e.target === privacyModal) closePrivacyModal();
-        });
+
+        function closePrivacyModal() {
+            if (!privacyModal) return;
+            privacyModal.classList.add('hidden');
+            privacyModal.classList.remove('flex');
+            document.body.style.overflow = '';
+            if (window.location.hash === '#privacy') {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        }
+
+        if (privacyModal) {
+            privacyModal.addEventListener('click', (e) => {
+                if (e.target === privacyModal) closePrivacyModal();
+            });
+        }
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !privacyModal.classList.contains('hidden')) {
+            if (e.key === 'Escape' && privacyModal && !privacyModal.classList.contains('hidden')) {
                 closePrivacyModal();
             }
         });
@@ -800,156 +829,150 @@
             openPrivacyModal();
         }
 
-        // Clipboard copy helper using execCommand fallback for sandbox/iframe compatibility
-        function copyEmail(email, btnEl) {
-            const tempInput = document.createElement('input');
-            tempInput.value = email;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand('copy');
-                const originalText = btnEl.textContent;
-                btnEl.textContent = 'Copied!';
-                btnEl.classList.add('text-emerald-300', 'bg-emerald-950/60');
-                setTimeout(() => {
-                    btnEl.textContent = originalText;
-                    btnEl.classList.remove('text-emerald-300', 'bg-emerald-950/60');
-                }, 1800);
-            } catch (err) {
-                btnEl.textContent = email;
-            }
-            document.body.removeChild(tempInput);
-        }
-
-        // Interactive HD-2D Astrocurve Orbital Trajectory Preview
+        // 5. Interactive Astrocurve Orbital Trajectory Preview
         (function initAstrocurveCanvas() {
             const canvas = document.getElementById('astroCanvas');
+            const readout = document.getElementById('pulseReadout');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
 
             let width = 0;
             let height = 0;
-            let angle = 0;
-            let pulseRadius = 0;
-            let pulseAlpha = 0;
-            const trail = [];
+            let cx = 0;
+            let cy = 0;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-            // Pre-seeded pixel starfield
-            const stars = Array.from({ length: 28 }, (_, i) => ({
-                x: ((i * 73) % 100) / 100,
-                y: ((i * 41) % 100) / 100,
-                size: i % 3 === 0 ? 2 : 1,
-                color: i % 5 === 0 ? '#06b6d4' : (i % 7 === 0 ? '#f59e0b' : '#64748b')
+            const stars = Array.from({ length: 42 }, () => ({
+                x: Math.random(),
+                y: Math.random(),
+                size: Math.random() > 0.75 ? 2 : 1,
+                alpha: 0.25 + Math.random() * 0.55
             }));
 
-            function resizeCanvas() {
-                const rect = canvas.parentElement.getBoundingClientRect();
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const trail = [];
+            const pulses = [];
+            let angle = 0;
+            let radiusBoost = 0;
+            let angularBoost = 0;
+
+            function resize() {
+                const rect = canvas.getBoundingClientRect();
                 width = rect.width;
                 height = rect.height;
-                canvas.width = width * dpr;
-                canvas.height = height * dpr;
+                canvas.width = Math.max(1, Math.floor(width * dpr));
+                canvas.height = Math.max(1, Math.floor(height * dpr));
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                cx = width * 0.5;
+                cy = height * 0.5;
             }
 
-            window.addEventListener('resize', resizeCanvas);
-            resizeCanvas();
+            resize();
+            window.addEventListener('resize', resize);
 
-            // Interactive gravity pulse on click/tap
             function triggerPulse() {
-                pulseRadius = 14;
-                pulseAlpha = 0.85;
+                pulses.push({ r: 16, maxR: Math.min(width, height) * 0.48, alpha: 0.9 });
+                radiusBoost = Math.min(radiusBoost + 18, 28);
+                angularBoost = Math.min(angularBoost + 0.035, 0.07);
+                if (readout) {
+                    readout.textContent = 'GRAVITY PULSE!';
+                    readout.classList.remove('text-cyan-300');
+                    readout.classList.add('text-amber-300');
+                    setTimeout(() => {
+                        readout.textContent = 'ORBIT STABLE';
+                        readout.classList.remove('text-amber-300');
+                        readout.classList.add('text-cyan-300');
+                    }, 750);
+                }
             }
-            canvas.addEventListener('click', triggerPulse);
-            canvas.addEventListener('touchstart', (e) => {
-                e.preventDefault();
-                triggerPulse();
-            }, { passive: false });
 
-            function render() {
+            canvas.addEventListener('pointerdown', triggerPulse);
+
+            function frame() {
                 ctx.clearRect(0, 0, width, height);
 
-                const cx = width * 0.5;
-                const cy = height * 0.5;
-                const rx = Math.min(width * 0.36, 145);
-                const ry = Math.min(height * 0.30, 82);
-
-                // Draw crisp pixel stars
-                stars.forEach(s => {
-                    ctx.fillStyle = s.color;
+                // Pixel starfield
+                stars.forEach((s) => {
+                    ctx.fillStyle = `rgba(226, 232, 240, ${s.alpha})`;
                     ctx.fillRect(Math.floor(s.x * width), Math.floor(s.y * height), s.size, s.size);
                 });
 
-                // Draw predicted dotted orbital curve
-                ctx.save();
-                ctx.translate(cx, cy);
-                ctx.rotate(-0.22);
-                ctx.beginPath();
-                ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-                ctx.strokeStyle = 'rgba(6, 182, 212, 0.25)';
-                ctx.setLineDash([4, 6]);
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-                ctx.restore();
+                const baseRx = Math.min(width * 0.34, 155);
+                const baseRy = Math.min(height * 0.31, 78);
 
-                // Interactive Gravity Pulse Wave
-                if (pulseAlpha > 0.01) {
+                // Reference orbital guide ring
+                ctx.beginPath();
+                ctx.setLineDash([4, 6]);
+                ctx.ellipse(cx, cy, baseRx, baseRy, -0.18, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(40, 220, 250, 0.22)';
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Expanding gravity pulses
+                for (let i = pulses.length - 1; i >= 0; i--) {
+                    const p = pulses[i];
+                    p.r += 2.6;
+                    p.alpha *= 0.94;
                     ctx.beginPath();
-                    ctx.arc(cx, cy, pulseRadius, 0, Math.PI * 2);
-                    ctx.strokeStyle = `rgba(16, 185, 129, ${pulseAlpha})`;
+                    ctx.arc(cx, cy, p.r, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(255, 186, 38, ${p.alpha})`;
                     ctx.lineWidth = 2;
                     ctx.stroke();
-                    pulseRadius += 2.2;
-                    pulseAlpha *= 0.94;
+                    if (p.r > p.maxR || p.alpha < 0.03) pulses.splice(i, 1);
                 }
 
-                // Central Gravity Well (Emerald/Amber Core)
-                const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 26);
-                grad.addColorStop(0, 'rgba(245, 158, 11, 0.95)');
-                grad.addColorStop(0.45, 'rgba(16, 185, 129, 0.35)');
-                grad.addColorStop(1, 'rgba(16, 185, 129, 0)');
-                ctx.fillStyle = grad;
+                // Central gravity well
+                const wellGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 24);
+                wellGrad.addColorStop(0, '#52F79B');
+                wellGrad.addColorStop(0.45, '#14C26E');
+                wellGrad.addColorStop(1, 'rgba(20, 194, 110, 0)');
+                ctx.fillStyle = wellGrad;
                 ctx.beginPath();
-                ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+                ctx.arc(cx, cy, 24, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Pixel core center
-                ctx.fillStyle = '#fef3c7';
-                ctx.fillRect(Math.floor(cx - 3), Math.floor(cy - 3), 6, 6);
+                ctx.fillStyle = '#E4EAEF';
+                ctx.beginPath();
+                ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+                ctx.fill();
 
-                // Calculate ship position along rotated elliptical curve
-                const rot = -0.22;
-                const rawX = Math.cos(angle) * rx;
-                const rawY = Math.sin(angle) * ry;
-                const shipX = cx + (rawX * Math.cos(rot) - rawY * Math.sin(rot));
-                const shipY = cy + (rawX * Math.sin(rot) + rawY * Math.cos(rot));
+                // Update orbiter position
+                angle += 0.024 + angularBoost;
+                radiusBoost *= 0.95;
+                angularBoost *= 0.95;
 
-                trail.push({ x: shipX, y: shipY });
-                if (trail.length > 26) trail.shift();
+                const rx = baseRx + radiusBoost;
+                const ry = baseRy + radiusBoost * 0.55;
+                const tilt = -0.18;
+                const lx = Math.cos(angle) * rx;
+                const ly = Math.sin(angle) * ry;
+                const px = cx + lx * Math.cos(tilt) - ly * Math.sin(tilt);
+                const py = cy + lx * Math.sin(tilt) + ly * Math.cos(tilt);
 
-                // Draw pixel-stepped trajectory wake
-                for (let i = 0; i < trail.length; i++) {
-                    const alpha = (i / trail.length) * 0.75;
-                    ctx.fillStyle = `rgba(6, 182, 212, ${alpha})`;
-                    const sz = i > trail.length - 6 ? 3 : 2;
-                    ctx.fillRect(Math.floor(trail[i].x - sz / 2), Math.floor(trail[i].y - sz / 2), sz, sz);
+                trail.push({ x: px, y: py });
+                if (trail.length > 36) trail.shift();
+
+                // Draw orbital curve trail
+                for (let i = 1; i < trail.length; i++) {
+                    const t = i / trail.length;
+                    ctx.beginPath();
+                    ctx.moveTo(trail[i - 1].x, trail[i - 1].y);
+                    ctx.lineTo(trail[i].x, trail[i].y);
+                    ctx.strokeStyle = `rgba(40, 220, 250, ${t * 0.85})`;
+                    ctx.lineWidth = 1.5 + t * 2;
+                    ctx.stroke();
                 }
 
-                // Draw crisp pixel craft
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(Math.floor(shipX - 3), Math.floor(shipY - 3), 6, 6);
-                ctx.strokeStyle = '#06b6d4';
-                ctx.lineWidth = 1.5;
-                ctx.strokeRect(Math.floor(shipX - 5), Math.floor(shipY - 5), 10, 10);
+                // Draw craft (crisp glowing diamond/pixel node)
+                ctx.fillStyle = '#FFC83D';
+                ctx.fillRect(Math.round(px - 3.5), Math.round(py - 3.5), 7, 7);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(Math.round(px - 1.5), Math.round(py - 1.5), 3, 3);
 
-                // Variable orbital velocity (faster near periapsis)
-                const speedBoost = 1 + 0.35 * Math.cos(angle);
-                angle += 0.022 * speedBoost;
-
-                requestAnimationFrame(render);
+                requestAnimationFrame(frame);
             }
 
-            window.addEventListener('load', render);
+            requestAnimationFrame(frame);
         })();
     </script>
 </body>
