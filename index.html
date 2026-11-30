@@ -377,7 +377,7 @@
                 <a href="#craft" class="hover:text-emerald-300 transition-colors">What We Build</a>
                 <a href="#about" class="hover:text-amber-300 transition-colors">About</a>
                 <a href="#contact" class="hover:text-white transition-colors">Connect</a>
-                <button type="button" onclick="openPrivacyModal()" class="text-slate-400 hover:text-white transition-colors cursor-pointer">Privacy</button>
+                <a href="/privacy" class="text-slate-400 hover:text-white transition-colors">Privacy</a>
             </nav>
 
             <!-- Primary Header CTA -->
@@ -594,7 +594,7 @@
 
                     <p class="mt-3 text-xs text-slate-400 leading-relaxed">
                         Occasional milestones only&mdash;no spam, ever. Unsubscribe in one click. See our
-                        <button type="button" onclick="openPrivacyModal()" class="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 cursor-pointer">Privacy Policy</button>.
+                        <a href="/privacy" class="text-cyan-400 hover:text-cyan-300 underline underline-offset-2">Privacy Policy</a>.
                     </p>
                 </div>
 
@@ -681,7 +681,7 @@
                 &copy; <span id="yearNow">2026</span> Harjou Labs LLC &bull; Indiana, USA
             </div>
             <div class="flex items-center gap-5">
-                <a href="#privacy" onclick="openPrivacyModal(); return false;" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
                 <a href="https://github.com/HarjouLabs" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
                 <a href="mailto:contact@harjoulabs.com" class="hover:text-white transition-colors">Contact</a>
             </div>
@@ -689,80 +689,7 @@
     </footer>
 
     <!-- =====================================================================
-         PRIVACY POLICY MODAL (Accessible via #privacy or footer link)
-         ===================================================================== -->
-    <div id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"
-         class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-        <div class="studio-card rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden border-slate-700">
-            <!-- Modal Header -->
-            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-4 bg-slate-950/60">
-                <div>
-                    <h2 id="privacyTitle" class="text-lg font-bold text-white">Privacy Policy</h2>
-                    <p class="text-xs font-mono text-slate-400">Harjou Labs LLC &bull; harjoulabs.com</p>
-                </div>
-                <button type="button" onclick="closePrivacyModal()" aria-label="Close Privacy Policy"
-                        class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
-                    &times;
-                </button>
-            </div>
-
-            <!-- Modal Body -->
-            <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-300 leading-relaxed">
-                <p class="text-xs font-mono text-slate-400">Effective Date: November 29, 2026 &bull; Entity: Harjou Labs LLC (Indiana, USA)</p>
-
-                <section class="space-y-2">
-                    <h3 class="text-base font-semibold text-white">1. Overview</h3>
-                    <p>
-                        Harjou Labs LLC (&ldquo;HarJou Labs,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) respects your privacy. This Privacy Policy explains how we handle information across our website (<strong>harjoulabs.com</strong>), our video games (including <em>Astrocurve</em>), and our open-source developer tools.
-                    </p>
-                </section>
-
-                <section class="space-y-2">
-                    <h3 class="text-base font-semibold text-white">2. Information We Collect</h3>
-                    <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
-                        <li><strong>Website Visits &amp; Privacy-First Analytics:</strong> We do not use advertising trackers, cross-site tracking cookies, or sell personal browsing profiles. To monitor site performance and aggregate traffic trends, we use <strong>Cloudflare Web Analytics</strong> (via <code>static.cloudflareinsights.com</code>), a privacy-first service that collects aggregated page-view and performance metrics without cookies or persistent user fingerprinting. Standard Cloudflare CDN/web server edge logs (such as IP address, user-agent, and request timestamps) may also be processed temporarily for security, DDoS mitigation, and reliability.</li>
-                        <li><strong>Newsletter &amp; Studio Dispatches:</strong> If you opt in to our mailing list, we collect your email address and process subscriptions through <strong>Kit</strong> (formerly ConvertKit) using double opt-in confirmation. Your email is used solely to send occasional studio news, <em>Astrocurve</em> playtest invitations, and release updates. You can unsubscribe at any time via the one-click link in any email.</li>
-                        <li><strong>Direct Communications:</strong> If you email us at <code>contact@harjoulabs.com</code>, <code>support@harjoulabs.com</code>, or <code>legal@harjoulabs.com</code>, we retain your email address and message contents solely to respond to and resolve your inquiry.</li>
-                        <li><strong>Games &amp; Storefronts:</strong> Our games are designed to minimize data collection. When distributed via third-party storefronts (such as itch.io, Google Play, Steam, or Apple App Store), those platforms may collect crash logs, purchase records, or platform telemetry under their own privacy policies.</li>
-                    </ul>
-                </section>
-
-                <section class="space-y-2">
-                    <h3 class="text-base font-semibold text-white">3. How We Use &amp; Share Information</h3>
-                    <p>
-                        We do not sell or rent your personal information. Data is only shared with essential infrastructure providers strictly needed to deliver our services (such as Cloudflare for hosting/security and Kit for opted-in email dispatches) or when required by law.
-                    </p>
-                </section>
-
-                <section class="space-y-2">
-                    <h3 class="text-base font-semibold text-white">4. Children&rsquo;s Privacy</h3>
-                    <p>
-                        Our website and mailing list are not directed to children under 13, and we do not knowingly collect personal information from children under 13.
-                    </p>
-                </section>
-
-                <section class="space-y-2">
-                    <h3 class="text-base font-semibold text-white">5. Your Rights &amp; Contact</h3>
-                    <p>
-                        You may request access to, correction of, or deletion of any personal information you have provided to us (such as support emails or newsletter subscriptions) by emailing
-                        <a href="mailto:legal@harjoulabs.com" class="text-cyan-400 hover:underline">legal@harjoulabs.com</a>
-                        or <a href="mailto:support@harjoulabs.com" class="text-cyan-400 hover:underline">support@harjoulabs.com</a>.
-                    </p>
-                </section>
-            </div>
-
-            <!-- Modal Footer -->
-            <div class="px-6 py-3.5 border-t border-slate-800 bg-slate-950/60 flex justify-end">
-                <button type="button" onclick="closePrivacyModal()"
-                        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-colors cursor-pointer">
-                    Close
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         INTERACTIVE SCRIPTS (Logo Sequence, Kit Waitlist, Astrocurve Canvas, Privacy Modal)
+         INTERACTIVE SCRIPTS (Logo Sequence, Astrocurve Canvas)
          ===================================================================== -->
     <script>
         // 1. Dynamic footer year
@@ -792,44 +719,7 @@
             if (btn) btn.addEventListener('click', playBootThenIdle);
         })();
 
-        // 3. Privacy Policy Modal (supports #privacy direct URL hash)
-        const privacyModal = document.getElementById('privacyModal');
-
-        function openPrivacyModal() {
-            if (!privacyModal) return;
-            privacyModal.classList.remove('hidden');
-            privacyModal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-            if (window.location.hash !== '#privacy') {
-                history.replaceState(null, '', '#privacy');
-            }
-        }
-
-        function closePrivacyModal() {
-            if (!privacyModal) return;
-            privacyModal.classList.add('hidden');
-            privacyModal.classList.remove('flex');
-            document.body.style.overflow = '';
-            if (window.location.hash === '#privacy') {
-                history.replaceState(null, '', window.location.pathname + window.location.search);
-            }
-        }
-
-        if (privacyModal) {
-            privacyModal.addEventListener('click', (e) => {
-                if (e.target === privacyModal) closePrivacyModal();
-            });
-        }
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && privacyModal && !privacyModal.classList.contains('hidden')) {
-                closePrivacyModal();
-            }
-        });
-        if (window.location.hash === '#privacy') {
-            openPrivacyModal();
-        }
-
-        // 5. Interactive Astrocurve Orbital Trajectory Preview
+        // 3. Interactive Astrocurve Orbital Trajectory Preview
         (function initAstrocurveCanvas() {
             const canvas = document.getElementById('astroCanvas');
             const readout = document.getElementById('pulseReadout');

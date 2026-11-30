@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — HarJou Labs</title>
+    <meta name="description" content="Privacy Policy for Harjou Labs LLC (harjoulabs.com), our video games including Astrocurve, and our open-source developer tools." />
+
+    <!-- Favicons (Cloudflare Pages root-relative paths) -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN (Zero-build-step standalone setup) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                        pixel: ['Silkscreen', 'ui-monospace', 'monospace'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        body {
+            background-color: #0b111b;
+            color: #e2e8f0;
+            font-family: 'Inter', system-ui, sans-serif;
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(37, 223, 128, 0.08), transparent 36%),
+                radial-gradient(circle at 82% 18%, rgba(40, 220, 250, 0.08), transparent 38%),
+                linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+        }
+
+        .studio-card {
+            background: linear-gradient(180deg, rgba(22, 31, 46, 0.88) 0%, rgba(13, 19, 30, 0.94) 100%);
+            border: 1px solid rgba(51, 65, 85, 0.65);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.06),
+                0 20px 45px -20px rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(10px);
+        }
+
+        #harjou-logo {
+            overflow: visible;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- =====================================================================
+         STICKY HEADER (Matches Main Studio Site)
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="group flex items-center gap-3 text-left focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-slate-900/90 border border-slate-700/80 group-hover:border-emerald-400/50 p-1 flex items-center justify-center shadow-lg transition-colors">
+                    <svg id="harjou-logo" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="64 42 384 384" role="img" aria-label="HarJou Labs Flask Logo">
+                        <defs>
+                            <linearGradient id="grad-neck-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#28DCFA" />
+                                <stop offset="100%" stop-color="#12B8DB" />
+                            </linearGradient>
+                            <linearGradient id="grad-neck-bright" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#52F79B" />
+                                <stop offset="100%" stop-color="#25DF80" />
+                            </linearGradient>
+                            <linearGradient id="grad-neck-left" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#14C26E" />
+                                <stop offset="100%" stop-color="#0C9662" />
+                            </linearGradient>
+                            <linearGradient id="grad-neck-right" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#1FD479" />
+                                <stop offset="100%" stop-color="#12B368" />
+                            </linearGradient>
+                            <linearGradient id="grad-neck-bottom" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#0E9663" />
+                                <stop offset="100%" stop-color="#087A56" />
+                            </linearGradient>
+                            <linearGradient id="grad-wing-l-bright" x1="100%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#55F89D" />
+                                <stop offset="100%" stop-color="#2AE284" />
+                            </linearGradient>
+                            <linearGradient id="grad-wing-l-mid" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#16C571" />
+                                <stop offset="100%" stop-color="#0EA065" />
+                            </linearGradient>
+                            <linearGradient id="grad-h-left" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#29E384" />
+                                <stop offset="100%" stop-color="#13BC6B" />
+                            </linearGradient>
+                            <linearGradient id="grad-h-right" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#16C470" />
+                                <stop offset="100%" stop-color="#0E9E63" />
+                            </linearGradient>
+                            <linearGradient id="grad-h-bar-top" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#52F79B" />
+                                <stop offset="100%" stop-color="#2CE284" />
+                            </linearGradient>
+                            <linearGradient id="grad-h-bar-bot" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#14BA6D" />
+                                <stop offset="100%" stop-color="#0C925E" />
+                            </linearGradient>
+                            <linearGradient id="grad-j-top" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#82FAFF" />
+                                <stop offset="100%" stop-color="#34E1FA" />
+                            </linearGradient>
+                            <linearGradient id="grad-j-inner" x1="85%" y1="5%" x2="15%" y2="95%">
+                                <stop offset="0%" stop-color="#2BE0FA" />
+                                <stop offset="48%" stop-color="#18C984" />
+                                <stop offset="100%" stop-color="#24DE7E" />
+                            </linearGradient>
+                            <linearGradient id="grad-j-outer" x1="85%" y1="10%" x2="15%" y2="95%">
+                                <stop offset="0%" stop-color="#12B0C9" />
+                                <stop offset="50%" stop-color="#0E9F72" />
+                                <stop offset="100%" stop-color="#0A875E" />
+                            </linearGradient>
+                            <linearGradient id="grad-wing-r-bright" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#7CF9FF" />
+                                <stop offset="100%" stop-color="#2ADDF9" />
+                            </linearGradient>
+                            <linearGradient id="grad-wing-r-mid" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#18C2E4" />
+                                <stop offset="100%" stop-color="#0E9AB9" />
+                            </linearGradient>
+                        </defs>
+                        <g id="layer-flask-frame">
+                            <path d="M 256 165.5 L 301.5 165.5 L 301.5 188.5 L 290.5 188.5 L 290.5 237.5 L 375.5 379 L 355 412.5 L 157 412.5 L 136.5 379 L 221.5 237.5 L 221.5 188.5 L 210.5 188.5 L 210.5 165.5 Z"
+                                  fill="none" stroke="#E4EAEF" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="10" />
+                        </g>
+                        <g id="layer-crystals" shape-rendering="geometricPrecision">
+                            <g id="crystal-neck">
+                                <polygon points="236,211 256,228 276,211 276,313 236,313" fill="#14C26E" />
+                                <polygon points="276,211 276,245 256,228" fill="url(#grad-neck-cyan)" />
+                                <polygon points="236,211 256,228 276,245 256,281" fill="url(#grad-neck-bright)" />
+                                <polygon points="236,211 256,281 236,313" fill="url(#grad-neck-left)" />
+                                <polygon points="276,245 276,313 256,281" fill="url(#grad-neck-right)" />
+                                <polygon points="236,313 256,281 276,313" fill="url(#grad-neck-bottom)" />
+                            </g>
+                            <g id="crystal-left-wing">
+                                <polygon points="196,308.1 153.5,379 165.1,398 196,398" fill="#14C26E" />
+                                <polygon points="196,308.1 153.5,379 178,371" fill="url(#grad-wing-l-bright)" />
+                                <polygon points="196,308.1 178,371 196,398" fill="url(#grad-wing-l-mid)" />
+                                <polygon points="153.5,379 165.1,398 178,371" fill="#0D9D64" />
+                                <polygon points="165.1,398 196,398 178,371" fill="#098258" />
+                            </g>
+                            <g id="crystal-letter-h">
+                                <path d="M 205 293.1 L 227 256.5 L 227 322 L 276 322 L 276 344 L 227 344 L 227 398 L 205 398 Z" fill="#14C26E" />
+                                <polygon points="205,293.1 227,256.5 216,297" fill="#52F79B" />
+                                <polygon points="205,293.1 216,297 216,387 205,398" fill="url(#grad-h-left)" />
+                                <polygon points="227,256.5 227,322 216,333 216,297" fill="url(#grad-h-right)" />
+                                <polygon points="216,333 227,344 227,398 216,387" fill="#0E9B63" />
+                                <polygon points="205,398 216,387 227,398" fill="#098359" />
+                                <polygon points="227,322 276,322 265,333 216,333" fill="url(#grad-h-bar-top)" />
+                                <polygon points="216,333 265,333 276,344 227,344" fill="url(#grad-h-bar-bot)" />
+                                <polygon points="276,322 276,344 265,333" fill="#19C975" />
+                            </g>
+                            <g id="crystal-letter-j">
+                                <path d="M 285 256.5 L 307 293.1 L 307 362.5 A 35.5 35.5 0 0 1 236 362.5 L 236 353 L 258 353 L 258 362.5 A 13.5 13.5 0 0 0 285 362.5 Z" fill="#14B88E" />
+                                <polygon points="285,256.5 307,293.1 296,297" fill="url(#grad-j-top)" />
+                                <path d="M 258 353 L 258 362.5 A 13.5 13.5 0 0 0 285 362.5 L 285 256.5 L 296 297 L 296 362.5 A 24.5 24.5 0 0 1 247 362.5 Z" fill="url(#grad-j-inner)" />
+                                <path d="M 307 293.1 L 307 362.5 A 35.5 35.5 0 0 1 236 362.5 L 236 353 L 247 362.5 A 24.5 24.5 0 0 0 296 362.5 L 296 297 Z" fill="url(#grad-j-outer)" />
+                                <polygon points="236,353 258,353 247,362.5" fill="#52F79B" />
+                            </g>
+                            <g id="crystal-right-wing">
+                                <path d="M 316 308.1 L 358.5 379 L 346.9 398 L 298.3 398 A 44.5 44.5 0 0 0 316 362.5 Z" fill="#16BEE0" />
+                                <polygon points="316,308.1 358.5,379 334,371" fill="url(#grad-wing-r-bright)" />
+                                <path d="M 316 308.1 L 334 371 L 298.3 398 A 44.5 44.5 0 0 0 316 362.5 Z" fill="url(#grad-wing-r-mid)" />
+                                <polygon points="358.5,379 346.9,398 334,371" fill="#0EA9CA" />
+                                <polygon points="298.3,398 346.9,398 334,371" fill="#098BA6" />
+                            </g>
+                        </g>
+                        <g id="layer-sparks" shape-rendering="crispEdges">
+                            <rect x="251" y="197" width="9" height="9" fill="#19C26E" />
+                            <rect x="263" y="182" width="6" height="6" fill="#20C975" />
+                            <rect x="234" y="117" width="9.5" height="9.5" fill="#FFC83D" />
+                            <rect x="224.5" y="126.5" width="9.5" height="9.5" fill="#FFBA26" />
+                            <rect x="234" y="126.5" width="9.5" height="9.5" fill="#FF9811" />
+                            <rect x="243.5" y="126.5" width="9.5" height="9.5" fill="#F2760A" />
+                            <rect x="234" y="136" width="9.5" height="9.5" fill="#F5820B" />
+                            <rect x="272" y="102.5" width="7.5" height="7.5" fill="#7DF6FF" />
+                            <rect x="264.5" y="110" width="7.5" height="7.5" fill="#52ECFF" />
+                            <rect x="272" y="110" width="7.5" height="7.5" fill="#28D4F4" />
+                            <rect x="279.5" y="110" width="7.5" height="7.5" fill="#14B8E0" />
+                            <rect x="272" y="117.5" width="7.5" height="7.5" fill="#0F9FC8" />
+                            <rect x="264" y="141" width="9" height="9" fill="#1ACAE8" />
+                            <rect x="244" y="92" width="9" height="9" fill="#FFA91B" />
+                            <rect x="261" y="79" width="6" height="6" fill="#22CBEB" />
+                            <rect x="248" y="67" width="4" height="4" fill="#F59B16" />
+                            <rect x="256" y="57" width="2.5" height="2.5" fill="#29C8E8" />
+                        </g>
+                    </svg>
+                </div>
+                <div>
+                    <div class="text-base font-bold tracking-tight text-white leading-tight">
+                        Har<span class="text-emerald-400">Jou</span> Labs
+                    </div>
+                    <div class="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
+                        Crafted Play &bull; Small Gems
+                    </div>
+                </div>
+            </a>
+
+            <a href="/" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 hover:text-white text-xs sm:text-sm font-medium transition-all">
+                &larr; Back to Studio
+            </a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         PRIVACY POLICY DOCUMENT (Crawlable Standalone HTML)
+         ===================================================================== -->
+    <main class="flex-1 py-12 sm:py-16 px-4 sm:px-6">
+        <article class="max-w-4xl mx-auto space-y-8">
+
+            <!-- Title & Metadata Banner -->
+            <div class="space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 font-mono text-xs">
+                    LEGAL &amp; PRIVACY DISCLOSURE
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                    Privacy Policy
+                </h1>
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-slate-400">
+                    <span>Effective Date: <strong class="text-slate-200">November 29, 2026</strong></span>
+                    <span class="hidden sm:inline text-slate-600">&bull;</span>
+                    <span>Entity: <strong class="text-slate-200">Harjou Labs LLC</strong> (Indiana, USA)</span>
+                    <span class="hidden sm:inline text-slate-600">&bull;</span>
+                    <span>Site: <strong class="text-slate-200">harjoulabs.com</strong></span>
+                </div>
+            </div>
+
+            <!-- Main Policy Card -->
+            <div class="studio-card rounded-2xl p-6 sm:p-10 space-y-8 text-sm sm:text-base text-slate-300 leading-relaxed">
+
+                <!-- 1. Overview -->
+                <section id="overview" class="space-y-3">
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
+                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">01</span>
+                        Overview &amp; Scope
+                    </h2>
+                    <p>
+                        Harjou Labs LLC (&ldquo;HarJou Labs,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) respects your privacy and builds software with minimal data collection by default. This Privacy Policy explains what information we collect, how we use it, and your rights across:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
+                        <li>Our website at <strong class="text-slate-100">harjoulabs.com</strong> and its redirected studio domains;</li>
+                        <li>Our video games (including <em class="text-slate-100">Astrocurve</em>) across desktop and mobile platforms; and</li>
+                        <li>Our open-source developer and code-signing tools.</li>
+                    </ul>
+                </section>
+
+                <!-- 2. Information We Collect -->
+                <section id="collect" class="space-y-4 pt-6 border-t border-slate-800/80">
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
+                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">02</span>
+                        Information We Collect
+                    </h2>
+
+                    <div class="space-y-4">
+                        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 sm:p-5 space-y-1.5">
+                            <h3 class="text-sm font-semibold text-white">Website Visits &amp; Privacy-First Analytics</h3>
+                            <p class="text-sm text-slate-300">
+                                We do not run advertising trackers, set cross-site tracking cookies, or build personal browsing profiles. To understand aggregate site performance and traffic trends, we use <strong class="text-slate-100">Cloudflare Web Analytics</strong> (served via <code class="font-mono text-xs text-cyan-300">static.cloudflareinsights.com</code>), a privacy-first service that measures page views and load performance without cookies or persistent user fingerprinting. Standard Cloudflare CDN edge logs (such as IP address, user-agent, and request timestamps) may also be processed transiently for DDoS protection, security, and uptime.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 sm:p-5 space-y-1.5">
+                            <h3 class="text-sm font-semibold text-white">Newsletter &amp; Studio Dispatches</h3>
+                            <p class="text-sm text-slate-300">
+                                If you choose to subscribe to our mailing list, we collect your email address and manage subscriptions through <strong class="text-slate-100">Kit</strong> (formerly ConvertKit) using double opt-in confirmation. Your email is used strictly to send occasional studio updates, <em>Astrocurve</em> playtest invitations, and release notes. Every email includes a one-click unsubscribe link.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 sm:p-5 space-y-1.5">
+                            <h3 class="text-sm font-semibold text-white">Direct Support &amp; Inquiries</h3>
+                            <p class="text-sm text-slate-300">
+                                If you email <code class="font-mono text-xs text-emerald-300">contact@harjoulabs.com</code>, <code class="font-mono text-xs text-cyan-300">support@harjoulabs.com</code>, or <code class="font-mono text-xs text-amber-300">legal@harjoulabs.com</code>, we keep your email address and message contents solely to respond to and resolve your request.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 sm:p-5 space-y-1.5">
+                            <h3 class="text-sm font-semibold text-white">Games, Apps &amp; Third-Party Storefronts</h3>
+                            <p class="text-sm text-slate-300">
+                                Our games are designed to run without requiring personal accounts or invasive telemetry. When you download or play our titles through third-party storefronts—such as <strong class="text-slate-100">itch.io</strong>, <strong class="text-slate-100">Google Play</strong>, <strong class="text-slate-100">Steam</strong>, or the <strong class="text-slate-100">Apple App Store</strong>—those platforms may collect purchase records, crash diagnostics, or platform analytics under their own privacy policies. If a future game introduces optional in-game telemetry or crash reporting, it will be clearly disclosed here and controllable in-game.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. How We Use & Share Information -->
+                <section id="sharing" class="space-y-3 pt-6 border-t border-slate-800/80">
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
+                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">03</span>
+                        How We Use &amp; Share Information
+                    </h2>
+                    <p>
+                        We <strong class="text-white">never sell or rent</strong> your personal information. We only share data with essential infrastructure providers strictly necessary to operate our services:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
+                        <li><strong class="text-slate-100">Cloudflare, Inc.</strong> — Website hosting, DNS, DDoS mitigation, and cookie-free Web Analytics.</li>
+                        <li><strong class="text-slate-100">Kit (ConvertKit, LLC)</strong> — Opted-in studio newsletter and playtest dispatch delivery.</li>
+                        <li><strong class="text-slate-100">Legal Compliance</strong> — Only if required by applicable law, court order, or valid legal process.</li>
+                    </ul>
+                </section>
+
+                <!-- 4. Data Retention & Security -->
+                <section id="retention" class="space-y-3 pt-6 border-t border-slate-800/80">
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
+                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">04</span>
+                        Data Retention &amp; Security
+                    </h2>
+                    <p>
+                        We retain personal information only for as long as necessary to fulfill the purpose for which it was collected—for example, keeping your newsletter email until you unsubscribe, or keeping support correspondence until an issue is resolved and for reasonable recordkeeping. We use HTTPS encryption, domain-level email authentication (SPF, DKIM, DMARC), and restricted access controls to protect studio systems.
+                    </p>
+                </section>
+
+                <!-- 5. Children's Privacy -->
+                <section id="children" class="space-y-3 pt-6 border-t border-slate-800/80">
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
+                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">05</span>
+                        Children&rsquo;s Privacy
+                    </h2>
+                    <p>
+                        Our website and mailing list are not directed to children under the age of 13 (or the applicable age of digital consent in your jurisdiction), and we do not knowingly collect personal information from children. If you believe a child has provided us with personal information, please contact us and we will promptly delete it.
+                    </p>
+                </section>
+
+                <!-- 6. Your Rights & Contact -->
+                <section id="contact" class="space-y-3 pt-6 border-t border-slate-800/80">
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
+                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">06</span>
+                        Your Rights &amp; How to Contact Us
+                    </h2>
+                    <p>
+                        Depending on where you live (including under GDPR, UK GDPR, or U.S. state privacy laws), you may request access to, correction of, or deletion of any personal information you have provided to us. To submit a privacy request or ask questions about this policy, email us directly:
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                        <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-4">
+                            <div class="font-mono text-[11px] text-amber-400 uppercase mb-1">Privacy &amp; Legal</div>
+                            <a href="mailto:legal@harjoulabs.com" class="text-sm font-semibold text-white hover:text-amber-300 transition-colors">
+                                legal@harjoulabs.com
+                            </a>
+                        </div>
+                        <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-4">
+                            <div class="font-mono text-[11px] text-cyan-400 uppercase mb-1">Player Support</div>
+                            <a href="mailto:support@harjoulabs.com" class="text-sm font-semibold text-white hover:text-cyan-300 transition-colors">
+                                support@harjoulabs.com
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. Updates -->
+                <section id="changes" class="space-y-3 pt-6 border-t border-slate-800/80">
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
+                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">07</span>
+                        Changes to This Policy
+                    </h2>
+                    <p>
+                        As HarJou Labs ships new games, features, or tools, we may update this Privacy Policy. Any changes will be posted on this page with an updated Effective Date at the top.
+                    </p>
+                </section>
+
+            </div>
+        </article>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer class="border-t border-slate-800/80 bg-slate-950 py-8 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="font-mono">
+                &copy; <span id="yearNow">2026</span> Harjou Labs LLC &bull; Indiana, USA
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="/" class="hover:text-white transition-colors">Home</a>
+                <a href="https://github.com/HarjouLabs" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+                <a href="mailto:legal@harjoulabs.com" class="hover:text-white transition-colors">legal@harjoulabs.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('yearNow').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
