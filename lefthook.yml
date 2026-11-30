@@ -1,0 +1,35 @@
+output:
+  - summary
+  - failure
+
+pre-commit:
+  parallel: true
+  commands:
+    gitleaks:
+      tags: security secrets
+      env:
+        GITLEAKS_CONFIG: ""
+        GITLEAKS_CONFIG_TOML: ""
+      run: gitleaks protect --staged --verbose --no-banner
+
+    html-check:
+      tags: html lint
+      glob: "public/**/*.html"
+      run: superhtml check {staged_files}
+
+    links-local:
+      tags: links
+      glob: "public/**/*.{html,svg}"
+      run: lychee --offline --include-fragments --root-dir public {staged_files}
+
+    typos:
+      tags: spelling
+      glob: "public/**/*.html"
+      run: typos {staged_files}
+
+pre-push:
+  parallel: true
+  commands:
+    links-all:
+      tags: links
+      run: lychee --include-fragments --root-dir public public/
