@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="harjou-logo" class="harjou-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="HarJou Labs Flask Logo">
+  <style>
+  /* HarJou Labs Palette: Original */
+  #harjou-logo {
+    --bg-color: #2E3743;
+    --flask-wall: #E4EAEF;
+    --emerald-highlight: #52F79B;
+    --emerald-bright: #25DF80;
+    --emerald-mid: #14C26E;
+    --emerald-deep: #0C9662;
+    --emerald-shadow: #087A56;
+    --cyan-highlight: #82FAFF;
+    --cyan-bright: #28DCFA;
+    --cyan-mid: #12B8DB;
+    --cyan-deep: #0E9AB9;
+    --cyan-shadow: #098BA6;
+    --amber-highlight: #FFC83D;
+    --amber-bright: #FFBA26;
+    --amber-mid: #FF9811;
+    --amber-deep: #F2760A;
+    --amber-shadow: #F5820B;
+  }
+</style><defs>
+    <linearGradient id="grad-neck-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#28DCFA"/>
+      <stop offset="100%" stop-color="#12B8DB"/>
+    </linearGradient>
+    <linearGradient id="grad-neck-bright" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#52F79B"/>
+      <stop offset="100%" stop-color="#25DF80"/>
+    </linearGradient>
+    <linearGradient id="grad-neck-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14C26E"/>
+      <stop offset="100%" stop-color="#0C9662"/>
+    </linearGradient>
+    <linearGradient id="grad-neck-right" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#25DF80"/>
+      <stop offset="100%" stop-color="#14C26E"/>
+    </linearGradient>
+    <linearGradient id="grad-neck-bottom" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0C9662"/>
+      <stop offset="100%" stop-color="#087A56"/>
+    </linearGradient>
+
+    <linearGradient id="grad-wing-l-bright" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#52F79B"/>
+      <stop offset="100%" stop-color="#25DF80"/>
+    </linearGradient>
+    <linearGradient id="grad-wing-l-mid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14C26E"/>
+      <stop offset="100%" stop-color="#0C9662"/>
+    </linearGradient>
+
+    <linearGradient id="grad-h-left" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#25DF80"/>
+      <stop offset="100%" stop-color="#14C26E"/>
+    </linearGradient>
+    <linearGradient id="grad-h-right" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14C26E"/>
+      <stop offset="100%" stop-color="#0C9662"/>
+    </linearGradient>
+    <linearGradient id="grad-h-bar-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#52F79B"/>
+      <stop offset="100%" stop-color="#25DF80"/>
+    </linearGradient>
+    <linearGradient id="grad-h-bar-bot" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14C26E"/>
+      <stop offset="100%" stop-color="#0C9662"/>
+    </linearGradient>
+
+    <linearGradient id="grad-j-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#82FAFF"/>
+      <stop offset="100%" stop-color="#28DCFA"/>
+    </linearGradient>
+    <linearGradient id="grad-j-inner" x1="85%" y1="5%" x2="15%" y2="95%">
+      <stop offset="0%" stop-color="#28DCFA"/>
+      <stop offset="48%" stop-color="#14C26E"/>
+      <stop offset="100%" stop-color="#25DF80"/>
+    </linearGradient>
+    <linearGradient id="grad-j-outer" x1="85%" y1="10%" x2="15%" y2="95%">
+      <stop offset="0%" stop-color="#12B8DB"/>
+      <stop offset="50%" stop-color="#0C9662"/>
+      <stop offset="100%" stop-color="#087A56"/>
+    </linearGradient>
+
+    <linearGradient id="grad-wing-r-bright" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#82FAFF"/>
+      <stop offset="100%" stop-color="#28DCFA"/>
+    </linearGradient>
+    <linearGradient id="grad-wing-r-mid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12B8DB"/>
+      <stop offset="100%" stop-color="#0E9AB9"/>
+    </linearGradient>
+
+    <linearGradient id="grad-glint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <clipPath id="crystals-clip">
+      <polygon points="236,211 256,228 276,211 276,313 236,313"/>
+      <polygon points="196,308.1 153.5,379 165.1,398 196,398"/>
+      <path d="M 205 293.1 L 227 256.5 L 227 322 L 276 322 L 276 344 L 227 344 L 227 398 L 205 398 Z"/>
+      <path d="M 285 256.5 L 307 293.1 L 307 362.5 A 35.5 35.5 0 0 1 236 362.5 L 236 353 L 258 353 L 258 362.5 A 13.5 13.5 0 0 0 285 362.5 Z"/>
+      <path d="M 316 308.1 L 358.5 379 L 346.9 398 L 298.3 398 A 44.5 44.5 0 0 0 316 362.5 Z"/>
+    </clipPath>
+  </defs>
+
+  <g id="layer-background" class="">
+    <rect width="512" height="512" fill="#2E3743"/>
+  </g>
+
+  <g id="layer-flask-frame">
+    <path id="flask-outline" d="M 256 165.5 L 301.5 165.5 L 301.5 188.5 L 290.5 188.5 L 290.5 237.5 L 375.5 379 L 355 412.5 L 157 412.5 L 136.5 379 L 221.5 237.5 L 221.5 188.5 L 210.5 188.5 L 210.5 165.5 Z" fill="none" stroke="#E4EAEF" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="10" pathLength="100"/>
+  </g>
+
+  <g id="layer-crystals" shape-rendering="geometricPrecision">
+    <g id="crystal-neck" class="crystal-piece">
+      <polygon points="236,211 256,228 276,211 276,313 236,313" fill="#14C26E"/>
+      <polygon points="276,211 276,245 256,228" fill="url(#grad-neck-cyan)"/>
+      <polygon points="236,211 256,228 276,245 256,281" fill="url(#grad-neck-bright)"/>
+      <polygon points="236,211 256,281 236,313" fill="url(#grad-neck-left)"/>
+      <polygon points="276,245 276,313 256,281" fill="url(#grad-neck-right)"/>
+      <polygon points="236,313 256,281 276,313" fill="url(#grad-neck-bottom)"/>
+    </g>
+
+    <g id="crystal-left-wing" class="crystal-piece">
+      <polygon points="196,308.1 153.5,379 165.1,398 196,398" fill="#14C26E"/>
+      <polygon points="196,308.1 153.5,379 178,371" fill="url(#grad-wing-l-bright)"/>
+      <polygon points="196,308.1 178,371 196,398" fill="url(#grad-wing-l-mid)"/>
+      <polygon points="153.5,379 165.1,398 178,371" fill="#0C9662"/>
+      <polygon points="165.1,398 196,398 178,371" fill="#087A56"/>
+    </g>
+
+    <g id="crystal-letter-h" class="crystal-piece">
+      <path d="M 205 293.1 L 227 256.5 L 227 322 L 276 322 L 276 344 L 227 344 L 227 398 L 205 398 Z" fill="#14C26E"/>
+      <polygon points="205,293.1 227,256.5 216,297" fill="#52F79B"/>
+      <polygon points="205,293.1 216,297 216,387 205,398" fill="url(#grad-h-left)"/>
+      <polygon points="227,256.5 227,322 216,333 216,297" fill="url(#grad-h-right)"/>
+      <polygon points="216,333 227,344 227,398 216,387" fill="#0C9662"/>
+      <polygon points="205,398 216,387 227,398" fill="#087A56"/>
+      <polygon points="227,322 276,322 265,333 216,333" fill="url(#grad-h-bar-top)"/>
+      <polygon points="216,333 265,333 276,344 227,344" fill="url(#grad-h-bar-bot)"/>
+      <polygon points="276,322 276,344 265,333" fill="#14C26E"/>
+    </g>
+
+    <g id="crystal-letter-j" class="crystal-piece">
+      <path d="M 285 256.5 L 307 293.1 L 307 362.5 A 35.5 35.5 0 0 1 236 362.5 L 236 353 L 258 353 L 258 362.5 A 13.5 13.5 0 0 0 285 362.5 Z" fill="#14C26E"/>
+      <polygon points="285,256.5 307,293.1 296,297" fill="url(#grad-j-top)"/>
+      <path d="M 258 353 L 258 362.5 A 13.5 13.5 0 0 0 285 362.5 L 285 256.5 L 296 297 L 296 362.5 A 24.5 24.5 0 0 1 247 362.5 Z" fill="url(#grad-j-inner)"/>
+      <path d="M 307 293.1 L 307 362.5 A 35.5 35.5 0 0 1 236 362.5 L 236 353 L 247 362.5 A 24.5 24.5 0 0 0 296 362.5 L 296 297 Z" fill="url(#grad-j-outer)"/>
+      <polygon points="236,353 258,353 247,362.5" fill="#52F79B"/>
+    </g>
+
+    <g id="crystal-right-wing" class="crystal-piece">
+      <path d="M 316 308.1 L 358.5 379 L 346.9 398 L 298.3 398 A 44.5 44.5 0 0 0 316 362.5 Z" fill="#12B8DB"/>
+      <polygon points="316,308.1 358.5,379 334,371" fill="url(#grad-wing-r-bright)"/>
+      <path d="M 316 308.1 L 334 371 L 298.3 398 A 44.5 44.5 0 0 0 316 362.5 Z" fill="url(#grad-wing-r-mid)"/>
+      <polygon points="358.5,379 346.9,398 334,371" fill="#0E9AB9"/>
+      <polygon points="298.3,398 346.9,398 334,371" fill="#098BA6"/>
+    </g>
+  </g>
+
+  <g id="layer-glint" clip-path="url(#crystals-clip)" pointer-events="none">
+    <rect id="glint-bar" x="-160" y="180" width="90" height="280" fill="url(#grad-glint)" transform="skewX(-25)"/>
+  </g>
+
+  <g id="layer-sparks" shape-rendering="crispEdges">
+    <g id="sparks-neck">
+      <rect id="spark-neck-low" x="251" y="197" width="9" height="9" fill="#14C26E"/>
+      <rect id="spark-neck-high" x="263" y="182" width="6" height="6" fill="#25DF80"/>
+    </g>
+
+    <g id="sparks-rising">
+      <g id="spark-cross-amber">
+        <rect x="234" y="117" width="9.5" height="9.5" fill="#FFC83D"/>
+        <rect x="224.5" y="126.5" width="9.5" height="9.5" fill="#FFBA26"/>
+        <rect x="234" y="126.5" width="9.5" height="9.5" fill="#FF9811"/>
+        <rect x="243.5" y="126.5" width="9.5" height="9.5" fill="#F2760A"/>
+        <rect x="234" y="136" width="9.5" height="9.5" fill="#F5820B"/>
+      </g>
+
+      <g id="spark-cross-cyan">
+        <rect x="272" y="102.5" width="7.5" height="7.5" fill="#82FAFF"/>
+        <rect x="264.5" y="110" width="7.5" height="7.5" fill="#28DCFA"/>
+        <rect x="272" y="110" width="7.5" height="7.5" fill="#12B8DB"/>
+        <rect x="279.5" y="110" width="7.5" height="7.5" fill="#0E9AB9"/>
+        <rect x="272" y="117.5" width="7.5" height="7.5" fill="#098BA6"/>
+      </g>
+
+      <rect id="spark-sq-cyan-low" x="264" y="141" width="9" height="9" fill="#12B8DB"/>
+      <rect id="spark-sq-amber-mid" x="244" y="92" width="9" height="9" fill="#FFBA26"/>
+      <rect id="spark-sq-cyan-high" x="261" y="79" width="6" height="6" fill="#12B8DB"/>
+      <rect id="spark-dot-amber" x="248" y="67" width="4" height="4" fill="#FF9811"/>
+      <rect id="spark-dot-cyan" x="256" y="57" width="2.5" height="2.5" fill="#28DCFA"/>
+    </g>
+  </g>
+</svg>
