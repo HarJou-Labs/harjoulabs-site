@@ -6,7 +6,7 @@ Zero-build static website served from `public/`.
 
 | Path | Purpose |
 | :--- | :--- |
-| `public/index.html` | Primary landing page |
+| `public/index.html` | Primary landing page (`#harjou-logo`, `#logoReplayBtn`, `#astroCanvas`, `#pulseReadout`) |
 | `public/privacy/index.html` | Privacy policy page |
 | `public/favicon*`, `public/apple-touch-icon.png` | Root-relative site icons |
 | `wrangler.jsonc` | Read-only deployment boundary; do not edit during site work |
@@ -44,3 +44,9 @@ Zero-build static website served from `public/`.
 - **root-relative path**: Asset URL starting with `/` so nested routes resolve cleanly.
 - **deployment boundary**: Configuration file (`wrangler.jsonc`) locked to
   read-only during site edits.
+
+## Skills
+
+- [static-site-conventions](.agents/skills/static-site-conventions/SKILL.md):
+  Tailwind CDN config, root-relative asset paths, `#harjou-logo` SVG timing,
+  `#astroCanvas`, and lint gates.
