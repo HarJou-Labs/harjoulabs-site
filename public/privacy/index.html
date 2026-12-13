@@ -6,7 +6,7 @@
     <title>Privacy Policy — HarJou Labs</title>
     <meta name="description" content="Privacy Policy for Harjou Labs LLC (harjoulabs.com), our video games including Astrocurve, and our open-source developer tools.">
 
-    <!-- Favicons (Cloudflare Pages root-relative paths) -->
+    <!-- Favicons (root-relative paths) -->
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -241,7 +241,7 @@
                     Privacy Policy
                 </h1>
                 <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-slate-400">
-                    <span>Effective Date: <strong class="text-slate-200">November 29, 2026</strong></span>
+                    <span>Effective Date: <strong class="text-slate-200">December 11, 2026</strong></span>
                     <span class="hidden sm:inline text-slate-600">&bull;</span>
                     <span>Entity: <strong class="text-slate-200">Harjou Labs LLC</strong> (Indiana, USA)</span>
                     <span class="hidden sm:inline text-slate-600">&bull;</span>
@@ -263,7 +263,7 @@
                     </p>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
                         <li>Our website at <strong class="text-slate-100">harjoulabs.com</strong> and its redirected studio domains;</li>
-                        <li>Our video games (including <em class="text-slate-100">Astrocurve</em>) across desktop and mobile platforms; and</li>
+                        <li>Our video games (including <em class="text-slate-100">Astrocurve</em>) across desktop, web, and mobile platforms; and</li>
                         <li>Our open-source tools.</li>
                     </ul>
                 </section>
@@ -300,58 +300,112 @@
                         <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 sm:p-5 space-y-1.5">
                             <h3 class="text-sm font-semibold text-white">Games, Apps &amp; Third-Party Storefronts</h3>
                             <p class="text-sm text-slate-300">
-                                Our games are designed to run without requiring personal accounts or invasive telemetry. When you download or play our titles through third-party storefronts—such as <strong class="text-slate-100">itch.io</strong>, <strong class="text-slate-100">Google Play</strong>, <strong class="text-slate-100">Steam</strong>, or the <strong class="text-slate-100">Apple App Store</strong>—those platforms may collect purchase records, crash diagnostics, or platform analytics under their own privacy policies. If a future game introduces optional in-game telemetry or crash reporting, it will be clearly disclosed here and controllable in-game.
+                                Our games are designed to run without requiring personal accounts or invasive telemetry. When you download or play our titles through third-party storefronts—such as <strong class="text-slate-100">itch.io</strong>, <strong class="text-slate-100">Google Play</strong>, <strong class="text-slate-100">Steam</strong>, or the <strong class="text-slate-100">Apple App Store</strong>—those platforms may collect purchase records, crash diagnostics, or platform analytics under their own privacy policies. <em>Astrocurve</em> also offers optional, off-by-default anonymous telemetry and match replays, detailed in <a href="#astrocurve" class="text-cyan-300 hover:text-cyan-200 underline underline-offset-2">Astrocurve Telemetry &amp; Replays</a> below.
                             </p>
                         </div>
                     </div>
                 </section>
 
-                <!-- 3. How We Use & Share Information -->
-                <section id="sharing" class="space-y-3 pt-6 border-t border-slate-800/80">
+                <!-- 3. Astrocurve Telemetry & Replays -->
+                <section id="astrocurve" class="space-y-4 pt-6 border-t border-slate-800/80 scroll-mt-24">
                     <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
                         <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">03</span>
+                        <em>Astrocurve</em>&nbsp;Telemetry &amp; Replays
+                    </h2>
+
+                    <div class="space-y-4">
+                        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 sm:p-5 space-y-1.5">
+                            <h3 class="text-sm font-semibold text-white">Opt-In &amp; Controls</h3>
+                            <p class="text-sm text-slate-300">
+                                <em>Astrocurve</em> provides two telemetry settings: <strong class="text-slate-100">Off</strong> (the default until you choose) and <strong class="text-slate-100">Anonymous</strong>. You can change your setting at any time in <strong class="text-slate-100">Settings &rarr; Telemetry</strong>. Changes take effect immediately: switching to <strong class="text-slate-100">Off</strong> stops all collection and discards any pending data. Only your consent choice is saved locally on your device.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 sm:p-5 space-y-1.5">
+                            <h3 class="text-sm font-semibold text-white">What Is Collected (When Set to Anonymous)</h3>
+                            <p class="text-sm text-slate-300">
+                                When you enable <strong class="text-slate-100">Anonymous</strong> telemetry, the game sends allow-listed gameplay, interaction, performance, and error-category events, along with compact match replays (level geometry and match moves). We never collect persistent device or install IDs, player names, room codes, level names, free text, or IP addresses in telemetry. Telemetry uses a random, in-memory <strong class="text-slate-100">per-launch session ID</strong> that is never saved to disk, so data cannot be tied to you or linked across launches.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 sm:p-5 space-y-1.5">
+                            <h3 class="text-sm font-semibold text-white">Online Matches</h3>
+                            <p class="text-sm text-slate-300">
+                                Your telemetry setting controls what your game sends. If you leave telemetry <strong class="text-slate-100">Off</strong>, your game sends nothing; however, if an online opponent has <strong class="text-slate-100">Anonymous</strong> telemetry enabled, their match replay includes the gameplay moves from both sides of the match (without player names, room codes, or identifying information).
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 sm:p-5 space-y-1.5">
+                            <h3 class="text-sm font-semibold text-white">IP Addresses &amp; Infrastructure Logs</h3>
+                            <p class="text-sm text-slate-300">
+                                <em>Astrocurve</em> telemetry does not collect or store your IP address. As with our website (see Section 02), standard CDN and hosting infrastructure logs (<strong class="text-slate-100">Cloudflare</strong> and <strong class="text-slate-100">Northflank</strong>) may transiently process IP addresses for security and uptime.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 sm:p-5 space-y-1.5">
+                            <h3 class="text-sm font-semibold text-white">Retention &amp; Analytics Processor</h3>
+                            <p class="text-sm text-slate-300">
+                                Telemetry events and replays of user-created levels are retained in our archive for <strong class="text-slate-100">up to 180 days</strong>; anonymous replays of built-in levels may be kept longer for game balancing. <strong class="text-slate-100">Honeycomb (Hound Technology, Inc.)</strong> acts as a data processor for gameplay and performance analysis and automatically expires data after <strong class="text-slate-100">60 days</strong>.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 sm:p-5 space-y-1.5">
+                            <h3 class="text-sm font-semibold text-white">Support Code &amp; Deletion</h3>
+                            <p class="text-sm text-slate-300">
+                                When <strong class="text-slate-100">Anonymous</strong> telemetry is enabled, <strong class="text-slate-100">Settings &rarr; Telemetry</strong> displays a voluntary <strong class="text-slate-100">Support code</strong> (your current launch&rsquo;s random session ID) that you can share with us when reporting a bug. Sharing a code is strictly optional; if posted publicly, it links that post to that single session&rsquo;s data (visible only to HarJou Labs). Because sessions cannot be tied to a person or linked across launches, we cannot look up or delete &ldquo;all data&rdquo; across past sessions. If you email <code class="font-mono text-xs text-cyan-300">support@harjoulabs.com</code> or <code class="font-mono text-xs text-amber-300">legal@harjoulabs.com</code> with a session&rsquo;s <strong class="text-slate-100">Support code</strong>, we will delete that session&rsquo;s records from our archive; copies already sent to Honeycomb expire automatically after <strong class="text-slate-100">60 days</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. How We Use & Share Information -->
+                <section id="sharing" class="space-y-3 pt-6 border-t border-slate-800/80">
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
+                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">04</span>
                         How We Use &amp; Share Information
                     </h2>
                     <p>
                         We <strong class="text-white">never sell or rent</strong> your personal information. We only share data with essential infrastructure providers strictly necessary to operate our services:
                     </p>
                     <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
-                        <li><strong class="text-slate-100">Cloudflare, Inc.</strong> — Website hosting, DNS, DDoS mitigation, and cookie-free Web Analytics.</li>
+                        <li><strong class="text-slate-100">Cloudflare, Inc.</strong> — Website hosting, DNS, DDoS mitigation, game service proxying, and cookie-free Web Analytics.</li>
+                        <li><strong class="text-slate-100">Northflank, Ltd.</strong> — Cloud hosting and database infrastructure for <em>Astrocurve</em> online services and optional telemetry.</li>
+                        <li><strong class="text-slate-100">Honeycomb (Hound Technology, Inc.)</strong> — Optional, anonymous <em>Astrocurve</em> gameplay and performance analytics (60-day automatic retention).</li>
                         <li><strong class="text-slate-100">Kit (ConvertKit, LLC)</strong> — Opted-in studio newsletter and playtest dispatch delivery.</li>
                         <li><strong class="text-slate-100">Legal Compliance</strong> — Only if required by applicable law, court order, or valid legal process.</li>
                     </ul>
                 </section>
 
-                <!-- 4. Data Retention & Security -->
+                <!-- 5. Data Retention & Security -->
                 <section id="retention" class="space-y-3 pt-6 border-t border-slate-800/80">
                     <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
-                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">04</span>
+                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">05</span>
                         Data Retention &amp; Security
                     </h2>
                     <p>
-                        We retain personal information only for as long as necessary to fulfill the purpose for which it was collected—for example, keeping your newsletter email until you unsubscribe, or keeping support correspondence until an issue is resolved and for reasonable recordkeeping. We use HTTPS encryption, domain-level email authentication (SPF, DKIM, DMARC), and restricted access controls to protect studio systems.
+                        We retain personal information only for as long as necessary to fulfill the purpose for which it was collected—for example, keeping your newsletter email until you unsubscribe, or keeping support correspondence until an issue is resolved and for reasonable recordkeeping. For optional <em>Astrocurve</em> telemetry retention schedules (up to 180 days in our archive for events and user-created level replays, longer for anonymous built-in level replays, and 60-day automatic expiry in Honeycomb), see <a href="#astrocurve" class="text-cyan-300 hover:text-cyan-200 underline underline-offset-2">Astrocurve Telemetry &amp; Replays</a>. We use HTTPS encryption, domain-level email authentication (SPF, DKIM, DMARC), and restricted access controls to protect studio systems.
                     </p>
                 </section>
 
-                <!-- 5. Children's Privacy -->
+                <!-- 6. Children's Privacy -->
                 <section id="children" class="space-y-3 pt-6 border-t border-slate-800/80">
                     <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
-                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">05</span>
+                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">06</span>
                         Children&rsquo;s Privacy
                     </h2>
                     <p>
-                        Our website and mailing list are not directed to children under the age of 13 (or the applicable age of digital consent in your jurisdiction), and we do not knowingly collect personal information from children. If you believe a child has provided us with personal information, please contact us and we will promptly delete it.
+                        Our website and mailing list are not directed to children under the age of 13 (or the applicable age of digital consent in your jurisdiction), and we do not knowingly collect personal information from children. <em>Astrocurve</em>&rsquo;s optional telemetry is Off by default and collects no personal information or persistent identifiers. If you believe a child has provided us with personal information, please contact us and we will promptly delete it.
                     </p>
                 </section>
 
-                <!-- 6. Your Rights & Contact -->
+                <!-- 7. Your Rights & Contact -->
                 <section id="contact" class="space-y-3 pt-6 border-t border-slate-800/80">
                     <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
-                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">06</span>
+                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">07</span>
                         Your Rights &amp; How to Contact Us
                     </h2>
                     <p>
-                        Depending on where you live (including under GDPR, UK GDPR, or U.S. state privacy laws), you may request access to, correction of, or deletion of any personal information you have provided to us. To submit a privacy request or ask questions about this policy, email us directly:
+                        Depending on where you live (including under GDPR, UK GDPR, or U.S. state privacy laws), you may request access to, correction of, or deletion of any personal information you have provided to us. For anonymous <em>Astrocurve</em> sessions, see the voluntary Support code deletion process in <a href="#astrocurve" class="text-cyan-300 hover:text-cyan-200 underline underline-offset-2">Astrocurve Telemetry &amp; Replays</a>. To submit a privacy request or ask questions about this policy, email us directly:
                     </p>
                     <div class="grid sm:grid-cols-2 gap-3 pt-1">
                         <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-4">
@@ -369,10 +423,10 @@
                     </div>
                 </section>
 
-                <!-- 7. Updates -->
+                <!-- 8. Updates -->
                 <section id="changes" class="space-y-3 pt-6 border-t border-slate-800/80">
                     <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
-                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">07</span>
+                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">08</span>
                         Changes to This Policy
                     </h2>
                     <p>

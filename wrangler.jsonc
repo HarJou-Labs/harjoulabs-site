@@ -2,10 +2,13 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "homepage-worker",
   "compatibility_date": "2026-11-27",
+  "workers_dev": false,
+  "preview_urls": true,
   "observability": {
     "enabled": true
   },
   "assets": {
     "directory": "./public"
-  }
+  },
+  "previews": {}
 }
